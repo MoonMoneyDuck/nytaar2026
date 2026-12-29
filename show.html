@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nytårsshowet 2026 — TV Show</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070710;
+      --panel: rgba(18, 18, 34, 0.88);
+      --border: rgba(242, 201, 107, 0.24);
+      --gold: #f2c96b;
+      --gold-bright: #ffe7a8;
+      --coral: #ff526c;
+      --cyan: #3ee0ff;
+      --green: #38d996;
+      --ink: #faf7f0;
+      --muted: #aba8be;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(242, 201, 107, 0.16), transparent 40%),
+        radial-gradient(circle at 82% 20%, rgba(255, 82, 108, 0.12), transparent 36%),
+        radial-gradient(circle at 50% 92%, rgba(92, 114, 255, 0.12), transparent 45%);
+    }
+
+    #stars, #fxCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+    #stars { z-index: 0; opacity: 0.7; }
+    #fxCanvas { z-index: 80; }
+
+    /* ---------- GATE & LOBBY ---------- */
+    .center-screen {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px 32px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(14px);
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(242, 201, 107, 0.12);
+      border: 1px solid rgba(242, 201, 107, 0.45);
+      color: var(--gold-bright);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .gate-card h1 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: clamp(32px, 5vw, 48px);
+      margin: 14px 0 8px;
+      line-height: 1.05;
+      background: linear-gradient(135deg, #fff 15%, var(--gold-bright) 60%, var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gate-card p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .pin-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pin-input {
+      flex: 1;
+      min-height: 54px;
+      border-radius: 15px;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      background: rgba(7, 7, 16, 0.8);
+      color: var(--ink);
+      font: 700 18px/1 'Plus Jakarta Sans', system-ui, sans-serif;
+      padding: 0 18px;
+      outline: none;
+    }
+    .pin-input:focus { border-color: var(--gold); }
+
+    .btn-gold {
+      appearance: none;
+      border: 0;
+      border-radius: 16px;
+      min-height: 54px;
+      padding: 0 26px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold) 55%, #d69828);
+      color: #161006;
+      font: 800 17px/1 'Outfit', system-ui, sans-serif;
+      cursor: pointer;
+      box-shadow: 0 12px 34px rgba(242, 201, 107, 0.3);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-gold:hover { filter: brightness(1.06); }
+    .btn-gold:active { transform: scale(0.98); }
+    .btn-gold:disabled { opacity: 0.55; cursor: wait; }
+
+    .btn-ghost {
+      appearance: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      min-height: 46px;
+      padding: 0 18px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--ink);
+      font: 700 14.5px/1 'Plus Jakarta Sans', system-ui, sans-serif;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn-ghost:hover { border-color: rgba(242, 201, 107, 0.55); background: rgba(255, 255, 255, 0.09); }
+
+    .btn-danger {
+      border-color: rgba(255, 82, 108, 0.55);
+      background: rgba(255, 82, 108, 0.14);
+      color: #ffb8c3;
+    }
+
+    .err-msg {
+      color: #ff8ea0;
+      font-weight: 700;
+      font-size: 14.5px;
+      min-height: 20px;
+      margin-bottom: 10px;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0 20px;
+    }
+    .status-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.03);
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .status-pill.done {
+      border-color: rgba(56, 217, 150, 0.5);
+      background: rgba(56, 217, 150, 0.1);
+      color: #c8ffe6;
+    }
+    .status-pill.missing { color: var(--muted); }
+
+    .lobby-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .mode-select {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .mode-btn {
+      flex: 1;
+      min-width: 180px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font: 700 14px/1.3 'Plus Jakarta Sans', system-ui, sans-serif;
+      cursor: pointer;
+      text-align: left;
+    }
+    .mode-btn.active {
+      border-color: var(--gold);
+      background: rgba(242, 201, 107, 0.12);
+      color: var(--gold-bright);
+    }
+
+    /* ---------- SHOW STAGE ---------- */
+    #stageWrap {
+      display: none;
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      grid-template-rows: auto 1fr auto;
+      padding: 18px 28px 22px;
+    }
+    #stageWrap.active { display: grid; }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .round-indicator {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .slide-counter {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ink);
+      font-size: 13px;
+      letter-spacing: 0;
+    }
+
+    .nav-jumps {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .jump-btn {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font: 700 12.5px/1 'Plus Jakarta Sans', system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .jump-btn.active {
+      border-color: var(--gold);
+      background: rgba(242, 201, 107, 0.18);
+      color: var(--gold-bright);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .mini-btn {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(18, 18, 34, 0.8);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 8px 13px;
+      font: 700 13px/1 'Plus Jakarta Sans', system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .mini-btn:hover { border-color: var(--gold); }
+    .mini-btn.chaos {
+      border-color: rgba(255, 82, 108, 0.6);
+      background: rgba(255, 82, 108, 0.18);
+      color: #ffd0d8;
+    }
+
+    .stage-main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 0;
+      text-align: center;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .big-title {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: clamp(44px, 7vw, 84px);
+      line-height: 1.02;
+      font-weight: 900;
+      margin: 14px 0 18px;
+      background: linear-gradient(135deg, #fff 10%, var(--gold-bright) 55%, var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sub-lead {
+      font-size: clamp(20px, 2.5vw, 30px);
+      color: var(--muted);
+      max-width: 860px;
+      line-height: 1.4;
+      margin: 0 auto 24px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      width: 100%;
+      max-width: 960px;
+      margin: 10px 0 24px;
+    }
+    .rule-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      text-align: left;
+    }
+    .rule-box .num {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .rule-box p { margin: 0; font-size: 18px; line-height: 1.4; color: var(--ink); }
+
+    .guest-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      max-width: 900px;
+      margin: 10px auto 26px;
+    }
+    .guest-pill {
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(242, 201, 107, 0.12);
+      border: 1px solid rgba(242, 201, 107, 0.38);
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--gold-bright);
+    }
+
+    /* Quote Card (Runde 1) */
+    .quote-card {
+      width: 100%;
+      max-width: 1020px;
+      background: linear-gradient(160deg, rgba(25, 25, 48, 0.94), rgba(14, 14, 28, 0.94));
+      border: 2px solid rgba(242, 201, 107, 0.32);
+      border-radius: 32px;
+      padding: clamp(28px, 4.5vw, 54px);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.55);
+      margin: 16px 0 22px;
+    }
+    .quote-text {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: clamp(28px, 4vw, 50px);
+      line-height: 1.24;
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .reveal-box {
+      margin-top: 26px;
+      padding: 22px 26px;
+      border-radius: 22px;
+      animation: popIn 0.35s cubic-bezier(.2, 1.3, .4, 1);
+    }
+    .reveal-box.human {
+      background: linear-gradient(135deg, rgba(242, 201, 107, 0.22), rgba(214, 152, 40, 0.12));
+      border: 2px solid var(--gold);
+    }
+    .reveal-box.ai {
+      background: linear-gradient(135deg, rgba(255, 82, 108, 0.25), rgba(62, 224, 255, 0.15));
+      border: 2px solid var(--coral);
+    }
+    .reveal-name {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: clamp(36px, 5.5vw, 66px);
+      font-weight: 900;
+      color: var(--gold-bright);
+      line-height: 1.05;
+    }
+    .reveal-box.ai .reveal-name { color: #ff8ea0; }
+    .reveal-sub {
+      margin-top: 8px;
+      font-size: clamp(18px, 2vw, 24px);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.84); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Runde 2: 2 Sandheder & 1 Løgn */
+    .truth-list {
+      width: 100%;
+      max-width: 1040px;
+      display: grid;
+      gap: 16px;
+      margin: 18px 0 22px;
+      text-align: left;
+    }
+    .truth-card {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: var(--panel);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      border-radius: 24px;
+      padding: 20px 26px;
+      transition: all 0.35s ease;
+    }
+    .truth-num {
+      flex-shrink: 0;
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: rgba(242, 201, 107, 0.15);
+      border: 1.5px solid rgba(242, 201, 107, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+    .truth-text {
+      flex: 1;
+      font-size: clamp(22px, 2.7vw, 33px);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .truth-tag {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      display: none;
+    }
+    .truth-card.is-truth {
+      border-color: var(--green);
+      background: rgba(56, 217, 150, 0.12);
+    }
+    .truth-card.is-truth .truth-tag {
+      display: inline-block;
+      background: rgba(56, 217, 150, 0.22);
+      color: #8cffcb;
+    }
+    .truth-card.is-lie {
+      border-color: var(--coral);
+      background: rgba(255, 82, 108, 0.2);
+      transform: scale(1.02);
+      box-shadow: 0 14px 44px rgba(255, 82, 108, 0.35);
+    }
+    .truth-card.is-lie .truth-tag {
+      display: inline-block;
+      background: var(--coral);
+      color: #fff;
+    }
+
+    /* Timer pill */
+    .timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .timer-display {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      min-width: 78px;
+      padding: 6px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--gold-bright);
+    }
+    .timer-display.urgent {
+      color: #ff7c90;
+      border-color: var(--coral);
+      animation: pulse 0.6s infinite alternate;
+    }
+    @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.07); } }
+
+    /* Runde 3: Awards */
+    .award-emoji { font-size: clamp(64px, 8vw, 96px); line-height: 1; margin-bottom: 10px; }
+    .award-bars {
+      width: 100%;
+      max-width: 860px;
+      display: grid;
+      gap: 12px;
+      margin: 22px auto 18px;
+      text-align: left;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 190px 1fr 90px;
+      align-items: center;
+      gap: 14px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .bar-track {
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(242, 201, 107, 0.55), rgba(242, 201, 107, 0.85));
+      width: 0%;
+      transition: width 0.85s cubic-bezier(.2, .9, .2, 1);
+    }
+    .bar-row.winner .bar-fill {
+      background: linear-gradient(90deg, var(--gold), var(--coral));
+    }
+    .bar-row.winner { color: var(--gold-bright); font-size: 23px; }
+
+    .penalty-box {
+      max-width: 860px;
+      margin: 12px auto 0;
+      padding: 18px 24px;
+      border-radius: 20px;
+      background: rgba(255, 82, 108, 0.14);
+      border: 1.5px solid rgba(255, 82, 108, 0.5);
+      font-size: clamp(18px, 2.2vw, 24px);
+      font-weight: 700;
+      color: #ffd7de;
+    }
+
+    .drink-rule {
+      max-width: 920px;
+      margin: 4px auto 0;
+      padding: 14px 22px;
+      border-radius: 16px;
+      background: rgba(242, 201, 107, 0.09);
+      border: 1px solid rgba(242, 201, 107, 0.28);
+      color: var(--gold-bright);
+      font-size: clamp(16px, 1.9vw, 21px);
+      font-weight: 600;
+    }
+
+    /* Bottom controls */
+    .bottombar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .key-hints {
+      font-size: 13px;
+      color: rgba(166, 163, 184, 0.65);
+    }
+    .stage-btns {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Chaos Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(4, 4, 12, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-bg.open { display: flex; }
+    .chaos-card {
+      max-width: 780px;
+      width: 100%;
+      background: linear-gradient(155deg, #251024, #141024);
+      border: 2.5px solid var(--coral);
+      border-radius: 30px;
+      padding: 40px 36px;
+      text-align: center;
+      box-shadow: 0 30px 90px rgba(255, 82, 108, 0.35);
+      animation: popIn 0.25s ease;
+    }
+    .chaos-card h2 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: clamp(28px, 4vw, 44px);
+      margin: 0 0 18px;
+      color: #ff99a9;
+    }
+    .chaos-card p {
+      font-size: clamp(22px, 2.8vw, 32px);
+      line-height: 1.35;
+      margin: 0 0 28px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 700px) {
+      .bar-row { grid-template-columns: 120px 1fr 70px; font-size: 16px; }
+      .status-grid { grid-template-columns: 1fr; }
+      .key-hints { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="stars"></canvas>
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- 1. HOST PIN GATE -->
+  <section class="center-screen" id="gateScreen">
+    <div class="gate-card">
+      <div class="pill-badge">🎬 Værtspanel • TV-Show</div>
+      <h1>Nytårsshowet 2026</h1>
+      <p>Indtast din vært-kode for at se hvem der har svaret (helt uden spoilers) eller starte showet på TV’et.</p>
+      <div class="err-msg" id="pinErr"></div>
+      <form id="pinForm" class="pin-row">
+        <input class="pin-input" id="pinInput" type="password" placeholder="Vært-kode..." autocomplete="off">
+        <button class="btn-gold" type="submit" id="pinBtn">Lås op</button>
+      </form>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;">
+        <button type="button" class="btn-ghost" id="demoShowBtn">✨ Prøv hele TV-showet med demo-data</button>
+        <a href="index.html" class="btn-ghost" style="display:inline-flex;align-items:center;text-decoration:none;">← Tilbage til spørgeskema</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. SPOILER-FREE LOBBY -->
+  <section class="center-screen" id="lobbyScreen" style="display:none;">
+    <div class="gate-card">
+      <div class="pill-badge">👀 Spoiler-fri status</div>
+      <h1>Hvem har svaret?</h1>
+      <p id="lobbySubtitle">Indlæser navneliste (du ser ingen svar før du trykker Start)...</p>
+
+      <div class="status-grid" id="statusGrid"></div>
+
+      <div class="lobby-controls">
+        <button type="button" class="btn-ghost" id="refreshStatusBtn">🔄 Opdatér liste</button>
+        <button type="button" class="btn-ghost" id="copyNudgeBtn">📋 Kopiér rykker-besked</button>
+      </div>
+
+      <div class="mode-select">
+        <button type="button" class="mode-btn active" data-mode="tight" id="modeTight">
+          ⚡ Stram udgave (~35 min)<br><span style="font-weight:500;opacity:0.8;">Op til 15 bekendelser + 3 AI-fælder</span>
+        </button>
+        <button type="button" class="mode-btn" data-mode="full" id="modeFull">
+          🔥 Fuld udgave (alle svar)<br><span style="font-weight:500;opacity:0.8;">Alle bekendelser + 3 AI-fælder</span>
+        </button>
+      </div>
+
+      <div class="err-msg" id="lobbyErr"></div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <button type="button" class="btn-gold" id="startShowBtn" style="flex:1;min-width:240px;">🥂 START NYTÅRSSHOWET 2026</button>
+        <button type="button" class="btn-ghost" id="lobbyDemoBtn">Test demo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. LIVE TV STAGE -->
+  <div id="stageWrap">
+    <header class="topbar">
+      <div class="round-indicator">
+        <span id="roundLabel">INTRO</span>
+        <span class="slide-counter" id="slideCounter">1 / 1</span>
+      </div>
+      <div class="nav-jumps" id="navJumps"></div>
+      <div class="top-actions">
+        <button type="button" class="mini-btn chaos" id="chaosBtn">⚡ Kaos (K)</button>
+        <button type="button" class="mini-btn" id="soundBtn">🔊 Lyd</button>
+        <button type="button" class="mini-btn" id="fsBtn">⛶ Fuld skærm</button>
+      </div>
+    </header>
+
+    <main class="stage-main" id="stageMain"></main>
+
+    <footer class="bottombar">
+      <div class="key-hints">Taster: <strong>Space / →</strong> næste eller afslør • <strong>←</strong> tilbage • <strong>T</strong> timer • <strong>K</strong> kaos-kort • <strong>F</strong> fuld skærm</div>
+      <div class="stage-btns">
+        <button type="button" class="btn-ghost" id="prevBtn">← Tilbage</button>
+        <button type="button" class="btn-gold" id="nextBtn">Næste →</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- CHAOS OVERLAY -->
+  <div class="modal-bg" id="chaosModal">
+    <div class="chaos-card">
+      <h2 id="chaosTitle"></h2>
+      <p id="chaosBody"></p>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <button type="button" class="btn-gold" id="chaosAnotherBtn">⚡ Nyt kaos-kort</button>
+        <button type="button" class="btn-ghost" id="chaosCloseBtn">Luk (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const D = window.NYTAAR_DATA;
+      const PIN_KEY = 'nytaar2026.hostpin';
+
+      let hostPin = '';
+      try { hostPin = sessionStorage.getItem(PIN_KEY) || ''; } catch (e) {}
+      let round1Mode = 'tight';
+      let soundOn = true;
+      let slides = [];
+      let idx = 0;
+      let revealed = false;
+      let timerHandle = null;
+      let timerLeft = 0;
+      let chaosIdx = 0;
+      let missingNames = D.people.slice();
+
+      // ---------- AUDIO SYNTH (ingen eksterne lydfiler) ----------
+      let audioCtx = null;
+      function getAudio() {
+        if (!soundOn) return null;
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playTone(freq, dur, type, vol, delay) {
+        const ctx = getAudio();
+        if (!ctx) return;
+        const t = ctx.currentTime + (delay || 0);
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.exponentialRampToValueAtTime(vol || 0.14, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + dur + 0.03);
+      }
+
+      function sfxReveal() {
+        playTone(523.25, 0.16, 'triangle', 0.16, 0.0);
+        playTone(659.25, 0.16, 'triangle', 0.16, 0.10);
+        playTone(783.99, 0.22, 'triangle', 0.18, 0.20);
+        playTone(1046.5, 0.45, 'triangle', 0.20, 0.30);
+      }
+
+      function sfxAiTrap() {
+        playTone(220, 0.18, 'sawtooth', 0.15, 0.0);
+        playTone(185, 0.18, 'sawtooth', 0.15, 0.14);
+        playTone(130, 0.45, 'sawtooth', 0.18, 0.28);
+      }
+
+      function sfxTick(urgent) {
+        playTone(urgent ? 880 : 620, 0.06, 'sine', urgent ? 0.12 : 0.05, 0);
+      }
+
+      function sfxBuzzer() {
+        playTone(160, 0.5, 'sawtooth', 0.16, 0);
+      }
+
+      // ---------- STARFIELD & CONFETTI ----------
+      function initStars() {
+        const cv = document.getElementById('stars');
+        const ctx = cv.getContext('2d');
+        let stars = [];
+        function resize() {
+          cv.width = window.innerWidth;
+          cv.height = window.innerHeight;
+          stars = Array.from({ length: 70 }, () => ({
+            x: Math.random() * cv.width,
+            y: Math.random() * cv.height,
+            r: 0.7 + Math.random() * 1.8,
+            a: Math.random() * Math.PI * 2,
+            s: 0.008 + Math.random() * 0.02
+          }));
+        }
+        resize();
+        window.addEventListener('resize', resize);
+        function loop() {
+          ctx.clearRect(0, 0, cv.width, cv.height);
+          for (const st of stars) {
+            st.a += st.s;
+            ctx.fillStyle = 'rgba(242, 201, 107, ' + (0.2 + 0.55 * (0.5 + 0.5 * Math.sin(st.a))) + ')';
+            ctx.beginPath();
+            ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          requestAnimationFrame(loop);
+        }
+        requestAnimationFrame(loop);
+      }
+      initStars();
+
+      let fxParticles = [];
+      let fxRunning = false;
+      function burstConfetti(count) {
+        const cv = document.getElementById('fxCanvas');
+        cv.width = window.innerWidth;
+        cv.height = window.innerHeight;
+        const colors = ['#f2c96b', '#ffe7a8', '#ff526c', '#38d996', '#3ee0ff', '#ffffff'];
+        const n = count || 120;
+        for (let i = 0; i < n; i++) {
+          fxParticles.push({
+            x: cv.width * (0.15 + Math.random() * 0.7),
+            y: cv.height * (0.2 + Math.random() * 0.25),
+            vx: (Math.random() - 0.5) * 16,
+            vy: -7 - Math.random() * 11,
+            w: 7 + Math.random() * 7,
+            h: 4 + Math.random() * 6,
+            r: Math.random() * Math.PI * 2,
+            vr: (Math.random() - 0.5) * 0.3,
+            c: colors[Math.floor(Math.random() * colors.length)],
+            life: 110 + Math.random() * 60
+          });
+        }
+        if (fxRunning) return;
+        fxRunning = true;
+        const ctx = cv.getContext('2d');
+        function step() {
+          ctx.clearRect(0, 0, cv.width, cv.height);
+          fxParticles = fxParticles.filter(p => p.life > 0);
+          for (const p of fxParticles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.26;
+            p.r += p.vr;
+            p.life--;
+            ctx.save();
+            ctx.globalAlpha = Math.min(1, p.life / 35);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.r);
+            ctx.fillStyle = p.c;
+            ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+          if (fxParticles.length) requestAnimationFrame(step);
+          else { ctx.clearRect(0, 0, cv.width, cv.height); fxRunning = false; }
+        }
+        requestAnimationFrame(step);
+      }
+
+      // ---------- UTILS ----------
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function stopTimer() {
+        if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+      }
+
+      function startCountdown(seconds) {
+        stopTimer();
+        timerLeft = seconds;
+        const el = document.getElementById('timerDisp');
+        if (!el) return;
+        el.textContent = timerLeft + 's';
+        el.classList.toggle('urgent', timerLeft <= 5);
+        timerHandle = setInterval(() => {
+          timerLeft--;
+          const disp = document.getElementById('timerDisp');
+          if (!disp) { stopTimer(); return; }
+          if (timerLeft <= 0) {
+            disp.textContent = 'TID!';
+            disp.classList.add('urgent');
+            sfxBuzzer();
+            stopTimer();
+            return;
+          }
+          disp.textContent = timerLeft + 's';
+          disp.classList.toggle('urgent', timerLeft <= 5);
+          if (timerLeft <= 5) sfxTick(true);
+        }, 1000);
+      }
+
+      // ---------- DEMO DATA ----------
+      function makeDemoRows() {
+        const sampleConf = [
+          ['Købte flybilletter til Mallorca i fuldskab kl. 03 og glemte jeg havde eksamen ugen efter.', 'Ananas på pizza er faktisk top-tier, folk er bare svage.', 'Har unmutet en gruppechat kun når jeg selv havde brug for hjælp.'],
+          ['Sov over mig til en fødselsdag og løj om at mit tog var aflyst.', 'Nytårsaften er generelt overvurderet indtil kl. 23:55.', 'Har stadig en jakke derhjemme fra en fest i marts jeg ikke ved hvem ejer.'],
+          ['Prøvede at imponere på dansegulvet og forstuvede foden i 2 uger.', 'Kaffe efter kl. 16 er psykopat-adfærd.', 'Jeg stalker stadig folk på LinkedIn uden privat tilstand.'],
+          ['Sendte en lydbesked på 4 minutter til den forkerte chat.', 'Vinterbadning er bare kollektiv selvskade for Instagram.', 'Jeg har spist kold lasagne direkte fra fadet stående i mørke.'],
+          ['Blev overbevist om at løbe halvmaraton uden træning — måtte gå de sidste 6 km.', 'Folk der kommer til tiden gør mig nervøs.', 'Jeg lader nogle gange som om jeg har dårlig dækning for at slippe for opkald.'],
+          ['Bestilte 40 nuggets kl. 04 og faldt i søvn før buddet kom.', 'Søndags-tømmermænd med junk slår de fleste fredage.', 'Har glemt en vens fødselsdag selvom jeg skrev til dem samme dag.']
+        ];
+        const sampleTruths = [
+          ['Blev låst ude i strømpesokker i februar', 'Vandt i en tilfældig pubquiz i sommer', 'Har spist en hel dåse kold makrel i bussen'],
+          ['Har mødt en kendis i Netto og tabt mine æg', 'Har løbet 10 km under 45 minutter i år', 'Har fået en parkeringsbøde 3 minutter efter jeg gik'],
+          ['Sov i et tog forbi mit stop og endte i Randers', 'Har købt ting på DBA jeg stadig ikke har pakket ud', 'Blev bidt af en måge på havnen'],
+          ['Har glemt mit eget telefonnummer da nogen spurgte', 'Fik 12 i en eksamen jeg troede jeg dumpede', 'Har brugt over 1.200 kr på Wolt på én weekend']
+        ];
+        return D.people.map((person, i) => {
+          const c = sampleConf[i % sampleConf.length];
+          const t = sampleTruths[i % sampleTruths.length];
+          const awards = {};
+          D.awards.forEach((a, k) => {
+            awards[a.id] = D.people[(i + k * 2 + 1) % D.people.length];
+          });
+          return {
+            person,
+            data: {
+              confessions: { dumb: c[0], hottake: c[1], redflag: c[2] },
+              truths: t,
+              lieIndex: i % 3,
+              awards
+            }
+          };
+        });
+      }
+
+      // ---------- GATE & LOBBY ----------
+      async function openLobby() {
+        document.getElementById('gateScreen').style.display = 'none';
+        document.getElementById('lobbyScreen').style.display = 'flex';
+        await refreshStatus();
+      }
+
+      async function refreshStatus() {
+        const sub = document.getElementById('lobbySubtitle');
+        const grid = document.getElementById('statusGrid');
+        const errEl = document.getElementById('lobbyErr');
+        errEl.textContent = '';
+        sub.textContent = 'Henter status...';
+        try {
+          const rows = await window.nytaarRpc('nytaar_status', { p_pin: hostPin });
+          const answered = new Set((rows || []).map(r => r.person));
+          missingNames = D.people.filter(n => !answered.has(n));
+          sub.textContent = answered.size + ' af ' + D.people.length + ' har svaret indtil videre (nul spoilers vist).';
+          grid.innerHTML = '';
+          D.people.forEach(name => {
+            const ok = answered.has(name);
+            const div = document.createElement('div');
+            div.className = 'status-pill ' + (ok ? 'done' : 'missing');
+            div.innerHTML = '<span>' + esc(name) + '</span><span>' + (ok ? '✅ Svaret' : '⏳ Mangler') + '</span>';
+            grid.appendChild(div);
+          });
+          document.getElementById('startShowBtn').disabled = answered.size === 0;
+        } catch (err) {
+          if (/bad_pin/.test(err.message)) {
+            hostPin = '';
+            try { sessionStorage.removeItem(PIN_KEY); } catch (e) {}
+            document.getElementById('lobbyScreen').style.display = 'none';
+            document.getElementById('gateScreen').style.display = 'flex';
+            document.getElementById('pinErr').textContent = 'Forkert vært-kode. Prøv igen.';
+          } else {
+            errEl.textContent = 'Kunne ikke forbinde til Supabase: ' + err.message;
+          }
+        }
+      }
+
+      document.getElementById('pinForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const v = document.getElementById('pinInput').value.trim();
+        if (!v) return;
+        const btn = document.getElementById('pinBtn');
+        const err = document.getElementById('pinErr');
+        btn.disabled = true;
+        err.textContent = '';
+        try {
+          await window.nytaarRpc('nytaar_status', { p_pin: v });
+          hostPin = v;
+          try { sessionStorage.setItem(PIN_KEY, v); } catch (ex) {}
+          await openLobby();
+        } catch (er) {
+          err.textContent = /bad_pin/.test(er.message) ? 'Forkert vært-kode.' : 'Forbindelsesfejl: ' + er.message;
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('refreshStatusBtn').addEventListener('click', refreshStatus);
+      document.getElementById('copyNudgeBtn').addEventListener('click', async () => {
+        const formUrl = location.href.replace(/show\.html.*$/, '');
+        const msg = missingNames.length
+          ? 'Mangler stadig svar fra: ' + missingNames.join(', ') + ' — tager 2 min her: ' + formUrl
+          : 'Alle 10 har svaret! Vi er 100 % klar til Nytårsshowet 🥂';
+        try {
+          await navigator.clipboard.writeText(msg);
+          const b = document.getElementById('copyNudgeBtn');
+          b.textContent = '✅ Kopieret!';
+          setTimeout(() => { b.textContent = '📋 Kopiér rykker-besked'; }, 2000);
+        } catch (e) {
+          alert(msg);
+        }
+      });
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          round1Mode = btn.dataset.mode;
+          document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b === btn));
+        });
+      });
+
+      document.getElementById('startShowBtn').addEventListener('click', async () => {
+        const btn = document.getElementById('startShowBtn');
+        const errEl = document.getElementById('lobbyErr');
+        btn.disabled = true;
+        errEl.textContent = '';
+        try {
+          const rows = await window.nytaarRpc('nytaar_load', { p_pin: hostPin });
+          if (!rows || !rows.length) {
+            errEl.textContent = 'Ingen svar fundet endnu.';
+            btn.disabled = false;
+            return;
+          }
+          launchShow(rows, false);
+        } catch (err) {
+          errEl.textContent = 'Kunne ikke hente svarene: ' + err.message;
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('demoShowBtn').addEventListener('click', () => launchShow(makeDemoRows(), true));
+      document.getElementById('lobbyDemoBtn').addEventListener('click', () => launchShow(makeDemoRows(), true));
+
+      // Auto-unlock hvis gemt i sessionStorage (eller ?demo=1)
+      if (new URLSearchParams(location.search).get('demo') === '1') {
+        launchShow(makeDemoRows(), true);
+      } else if (hostPin) {
+        openLobby();
+      }
+
+      // ---------- BUILD DECK ----------
+      function buildDeck(rows, isDemo) {
+        const deck = [];
+        const participants = rows.map(r => r.person);
+
+        // Regn self-votes + award-statistik ud på forhånd
+        let selfVotes = 0;
+        const awardCounts = {};
+        const totalVotesPerPerson = {};
+        D.people.forEach(p => { totalVotesPerPerson[p] = 0; });
+        D.awards.forEach(a => {
+          awardCounts[a.id] = {};
+          D.people.forEach(p => { awardCounts[a.id][p] = 0; });
+        });
+
+        rows.forEach(r => {
+          const aw = (r.data && r.data.awards) || {};
+          D.awards.forEach(a => {
+            const pick = aw[a.id];
+            if (pick) {
+              awardCounts[a.id][pick] = (awardCounts[a.id][pick] || 0) + 1;
+              totalVotesPerPerson[pick] = (totalVotesPerPerson[pick] || 0) + 1;
+              if (pick === r.person) selfVotes++;
+            }
+          });
+        });
+
+        // Intro
+        deck.push({ type: 'intro', section: 'Intro', participants, isDemo });
+
+        // Runde 1: Hvem skrev det?
+        deck.push({ type: 'r1_intro', section: 'Runde 1' });
+
+        // Saml alle bekendelser
+        const byCat = { dumb: [], hottake: [], redflag: [] };
+        rows.forEach(r => {
+          const c = (r.data && r.data.confessions) || {};
+          D.confessions.forEach(cat => {
+            const txt = (c[cat.id] || '').trim();
+            if (txt) byCat[cat.id].push({ cat, text: txt, author: r.person, isAi: false });
+          });
+        });
+
+        let r1Cards = [];
+        const allHuman = [];
+        D.confessions.forEach(cat => { allHuman.push(...byCat[cat.id]); });
+        if (round1Mode === 'tight' && allHuman.length > 15) {
+          // Stram version: sikr at ALLE deltagere kommer med mindst 1 gang, fyld op til 15
+          const picked = [];
+          const usedSet = new Set();
+          shuffle(rows).forEach(r => {
+            const mine = shuffle(allHuman.filter(x => x.author === r.person));
+            if (mine.length) {
+              picked.push(mine[0]);
+              usedSet.add(mine[0]);
+            }
+          });
+          const rest = shuffle(allHuman.filter(x => !usedSet.has(x)));
+          while (picked.length < 15 && rest.length) picked.push(rest.pop());
+          r1Cards = picked;
+        } else {
+          r1Cards = allHuman;
+        }
+
+        // Tilføj de 3 skjulte AI-fælder
+        D.aiTraps.forEach(trap => {
+          const cat = D.confessions.find(c => c.id === trap.catId) || D.confessions[0];
+          r1Cards.push({ cat, text: trap.text, author: 'AI', isAi: true });
+        });
+        r1Cards = shuffle(r1Cards);
+
+        r1Cards.forEach((card, i) => {
+          deck.push({
+            type: 'r1_card',
+            section: 'Runde 1',
+            num: i + 1,
+            total: r1Cards.length,
+            card
+          });
+        });
+
+        // Pause-kort med live selv-stemme-statistik
+        deck.push({ type: 'intermission', section: 'Runde 1', selfVotes });
+
+        // Runde 2: 2 Sandheder & 1 Løgn
+        deck.push({ type: 'r2_intro', section: 'Runde 2' });
+        const r2Rows = shuffle(rows.filter(r => r.data && Array.isArray(r.data.truths) && r.data.truths.length === 3));
+        r2Rows.forEach((r, i) => {
+          const items = r.data.truths.map((text, j) => ({ text, isLie: j === r.data.lieIndex }));
+          deck.push({
+            type: 'r2_card',
+            section: 'Runde 2',
+            num: i + 1,
+            total: r2Rows.length,
+            person: r.person,
+            items: shuffle(items)
+          });
+        });
+
+        // Runde 3: 2026 Awards
+        deck.push({ type: 'r3_intro', section: 'Runde 3' });
+        const awardWins = {};
+        D.people.forEach(p => { awardWins[p] = 0; });
+
+        D.awards.forEach((award, i) => {
+          const counts = awardCounts[award.id];
+          const sorted = Object.entries(counts)
+            .filter(([, v]) => v > 0)
+            .sort((a, b) => b[1] - a[1]);
+          const maxVotes = sorted.length ? sorted[0][1] : 0;
+          const winners = sorted.filter(([, v]) => v === maxVotes).map(([k]) => k);
+          winners.forEach(w => { awardWins[w] = (awardWins[w] || 0) + 1; });
+          const totalVotes = sorted.reduce((s, [, v]) => s + v, 0);
+          deck.push({
+            type: 'r3_award',
+            section: 'Runde 3',
+            num: i + 1,
+            total: D.awards.length,
+            award,
+            sorted,
+            winners,
+            totalVotes
+          });
+        });
+
+        // Finale
+        const mostVoted = Object.entries(totalVotesPerPerson).sort((a, b) => b[1] - a[1])[0] || ['Ingen', 0];
+        const mostWins = Object.entries(awardWins).sort((a, b) => b[1] - a[1])[0] || ['Ingen', 0];
+        deck.push({
+          type: 'finale',
+          section: 'Finale',
+          participantsCount: rows.length,
+          selfVotes,
+          mostVoted,
+          mostWins
+        });
+
+        return deck;
+      }
+
+      function launchShow(rows, isDemo) {
+        slides = buildDeck(rows, isDemo);
+        idx = 0;
+        revealed = false;
+        document.getElementById('gateScreen').style.display = 'none';
+        document.getElementById('lobbyScreen').style.display = 'none';
+        document.getElementById('stageWrap').classList.add('active');
+        buildJumpNav();
+        renderSlide();
+        burstConfetti(90);
+      }
+
+      function buildJumpNav() {
+        const nav = document.getElementById('navJumps');
+        nav.innerHTML = '';
+        const sections = ['Intro', 'Runde 1', 'Runde 2', 'Runde 3', 'Finale'];
+        sections.forEach(sec => {
+          const targetIdx = slides.findIndex(s => s.section === sec);
+          if (targetIdx < 0) return;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'jump-btn';
+          b.dataset.section = sec;
+          b.textContent = sec;
+          b.addEventListener('click', () => {
+            idx = targetIdx;
+            revealed = false;
+            renderSlide();
+          });
+          nav.appendChild(b);
+        });
+      }
+
+      function isRevealable(slide) {
+        return slide.type === 'r1_card' || slide.type === 'r2_card' || slide.type === 'r3_award';
+      }
+
+      function renderSlide() {
+        stopTimer();
+        const s = slides[idx];
+        const stage = document.getElementById('stageMain');
+        document.getElementById('roundLabel').textContent = s.section.toUpperCase();
+        document.getElementById('slideCounter').textContent = (idx + 1) + ' / ' + slides.length;
+        document.querySelectorAll('.jump-btn').forEach(b => b.classList.toggle('active', b.dataset.section === s.section));
+
+        document.getElementById('prevBtn').disabled = idx === 0;
+        const nextBtn = document.getElementById('nextBtn');
+        if (isRevealable(s) && !revealed) {
+          nextBtn.textContent = s.type === 'r1_card' ? '👀 Afslør forfatteren'
+            : s.type === 'r2_card' ? '🚨 Afslør løgnen'
+            : '🏆 Afslør vinderen';
+        } else if (idx === slides.length - 1) {
+          nextBtn.textContent = '🎆 Fyrværkeri!';
+        } else {
+          nextBtn.textContent = 'Næste →';
+        }
+
+        // Genstart fade-animation
+        stage.style.animation = 'none';
+        void stage.offsetWidth;
+        stage.style.animation = '';
+
+        if (s.type === 'intro') {
+          stage.innerHTML = `
+            <div class="pill-badge">${s.isDemo ? '✨ DEMO-TILSTAND • ' : ''}🥂 VELKOMMEN TIL FESTEN</div>
+            <h1 class="big-title">Nytårsshowet 2026</h1>
+            <p class="sub-lead">3 runder. Nul filter. Alle jeres svar fra 2026 — live på skærmen.</p>
+            <div class="guest-pills">${s.participants.map(p => `<span class="guest-pill">${esc(p)}</span>`).join('')}</div>
+            <div class="rules-grid">
+              <div class="rule-box"><div class="num">01</div><p><strong>Forkert gæt = 2 tåre.</strong> Ingen diskussion, kun hurtig pegefinger på 3-2-1.</p></div>
+              <div class="rule-box"><div class="num">02</div><p><strong>Snyd hele stuen?</strong> Så deler du 4 tåre ud til hvem du vil.</p></div>
+              <div class="rule-box"><div class="num">03</div><p><strong>Pas på AI-fælderne!</strong> Der er 3 falske kort gemt i Runde 1.</p></div>
+            </div>
+          `;
+          return;
+        }
+
+        if (s.type === 'r1_intro') {
+          stage.innerHTML = `
+            <div class="pill-badge">🔥 RUNDE 1 AF 3</div>
+            <h1 class="big-title">Hvem skrev det?</h1>
+            <p class="sub-lead">Et anonymt svar fra 2026 dukker op på skærmen. Diskutér — og på <strong>3-2-1</strong> peger alle på forfatteren.</p>
+            <div class="drink-rule">🍻 Forkert gæt = 2 tåre &nbsp;•&nbsp; Gætter INGEN rigtigt = forfatteren deler 4 tåre ud &nbsp;•&nbsp; 🤖 AI-fælde = ALLE drikker 3 tåre!</div>
+          `;
+          return;
+        }
+
+        if (s.type === 'r1_card') {
+          const c = s.card;
+          let revealHtml = '';
+          if (revealed) {
+            if (c.isAi) {
+              revealHtml = `
+                <div class="reveal-box ai">
+                  <div class="reveal-name">🤖 AI-FÆLDE!</div>
+                  <div class="reveal-sub">Ingen af jer skrev det — I blev snydt! ALLE i rummet drikker 3 tåre! 🍻</div>
+                </div>`;
+            } else {
+              revealHtml = `
+                <div class="reveal-box human">
+                  <div class="reveal-name">${esc(c.author)}</div>
+                  <div class="reveal-sub">Forkert gæt = 2 tåre &nbsp;•&nbsp; Gættede ingen rigtigt? ${esc(c.author)} deler 4 tåre ud!</div>
+                </div>`;
+            }
+          }
+          stage.innerHTML = `
+            <div class="pill-badge">${c.cat.emoji} ${esc(c.cat.short)} &nbsp;•&nbsp; Kort ${s.num} af ${s.total}</div>
+            <div class="quote-card">
+              <p class="quote-text">“${esc(c.text)}”</p>
+              ${revealHtml}
+            </div>
+            ${!revealed ? `
+              <div class="timer-row">
+                <span class="timer-display" id="timerDisp">15s</span>
+                <button type="button" class="btn-ghost" id="startTimerBtn">⏱ Start 15s timer (T)</button>
+              </div>
+              <div class="drink-rule">På 3-2-1: Peg på forfatteren! (Eller råb “AI!” hvis I tror det er en fælde)</div>
+            ` : ''}
+          `;
+          const tBtn = document.getElementById('startTimerBtn');
+          if (tBtn) tBtn.addEventListener('click', () => startCountdown(15));
+          return;
+        }
+
+        if (s.type === 'intermission') {
+          const text = s.selfVotes > 0
+            ? `Vores hemmelige optælling viser, at <strong>${s.selfVotes} ${s.selfVotes === 1 ? 'person' : 'personer'}</strong> i rummet har stemt på <strong>SIG SELV</strong> i 2026 Awards!`
+            : `Utroligt nok har <strong>INGEN</strong> i rummet stemt på sig selv i 2026 Awards!`;
+          const rule = s.selfVotes > 0
+            ? '🍻 Indrøm det nu og tag 3 tåre — eller hold pokerfjæs og tag 4 i hemmelighed!'
+            : '🍻 Alle tager 2 tåre for falsk beskedenhed — skål og videre til Runde 2!';
+          stage.innerHTML = `
+            <div class="pill-badge">👀 PAUSE-AFSLØRING</div>
+            <h1 class="big-title">Før vi går videre...</h1>
+            <div class="quote-card"><p class="quote-text" style="font-size:clamp(26px,3.6vw,44px);">${text}</p></div>
+            <div class="drink-rule">${rule}</div>
+          `;
+          return;
+        }
+
+        if (s.type === 'r2_intro') {
+          stage.innerHTML = `
+            <div class="pill-badge">🎭 RUNDE 2 AF 3</div>
+            <h1 class="big-title">2 sandheder &amp; 1 løgn</h1>
+            <p class="sub-lead">Én person i den varme stol ad gangen. I har <strong>30 sekunder</strong> til at krydsforhøre dem — så viser alle 1, 2 eller 3 fingre for løgnen!</p>
+            <div class="drink-rule">🍻 Forkert gæt = 2 tåre &nbsp;•&nbsp; Snyd flertallet = du deler 4 tåre ud &nbsp;•&nbsp; Gennemskuet af alle = du tager 3 tåre!</div>
+          `;
+          return;
+        }
+
+        if (s.type === 'r2_card') {
+          stage.innerHTML = `
+            <div class="pill-badge">🎭 I DEN VARME STOL • ${s.num} af ${s.total}</div>
+            <h1 class="big-title" style="margin-bottom:8px;">${esc(s.person)}</h1>
+            ${!revealed ? `
+              <div class="timer-row">
+                <span class="timer-display" id="timerDisp">30s</span>
+                <button type="button" class="btn-ghost" id="startTimerBtn">⏱ Start 30s forhør (T)</button>
+              </div>
+            ` : ''}
+            <div class="truth-list">
+              ${s.items.map((it, k) => {
+                const cls = revealed ? (it.isLie ? 'is-lie' : 'is-truth') : '';
+                const tag = it.isLie ? '🚨 LØGNEN!' : '✅ SANDT';
+                return `
+                  <div class="truth-card ${cls}">
+                    <div class="truth-num">${k + 1}</div>
+                    <div class="truth-text">${esc(it.text)}</div>
+                    <div class="truth-tag">${tag}</div>
+                  </div>`;
+              }).join('')}
+            </div>
+            <div class="drink-rule">${revealed
+              ? `🍻 Ramte du forkert? Tag 2 tåre! Blev flertallet snydt? ${esc(s.person)} deler 4 tåre ud!`
+              : `Krydsforhør ${esc(s.person)}! På 3-2-1 viser alle 1, 2 eller 3 fingre for løgnen.`}</div>
+          `;
+          const tBtn = document.getElementById('startTimerBtn');
+          if (tBtn) tBtn.addEventListener('click', () => startCountdown(30));
+          return;
+        }
+
+        if (s.type === 'r3_intro') {
+          stage.innerHTML = `
+            <div class="pill-badge">🏆 RUNDE 3 AF 3</div>
+            <h1 class="big-title">2026 Awards</h1>
+            <p class="sub-lead">I har stemt anonymt på hinanden i 6 skarpe kategorier. Før vinderen afsløres, skal alle gætte hvem gruppen har valgt!</p>
+            <div class="drink-rule">🍻 Forkert gæt på vinderen = 2 tåre &nbsp;•&nbsp; Vinderen tager sin særlige award-opgave på skærmen!</div>
+          `;
+          return;
+        }
+
+        if (s.type === 'r3_award') {
+          const a = s.award;
+          const isTie = s.winners.length > 1;
+          const winTitle = s.winners.length ? s.winners.join(' & ') : 'Ingen stemmer';
+          const topRows = s.sorted.slice(0, 5);
+          stage.innerHTML = `
+            <div class="pill-badge">🏆 AWARD ${s.num} AF ${s.total}</div>
+            <div class="award-emoji">${a.emoji}</div>
+            <h1 class="big-title" style="font-size:clamp(32px,4.8vw,58px);max-width:980px;">${esc(a.title)}</h1>
+            ${!revealed ? `
+              <p class="sub-lead" style="margin-top:8px;">Gæt hvem der vandt før vi afslører! På 3-2-1 peger alle.</p>
+              <div class="drink-rule">🍻 Forkert gæt = 2 tåre</div>
+            ` : `
+              <div class="reveal-box human" style="width:100%;max-width:880px;margin-top:8px;">
+                <div style="font-size:15px;font-weight:800;letter-spacing:0.12em;color:var(--gold);text-transform:uppercase;">
+                  ${isTie ? '🤝 DELT 1. PLADS!' : '👑 ÅRETS VINDER'}
+                </div>
+                <div class="reveal-name">${esc(winTitle)}</div>
+              </div>
+              <div class="award-bars" id="awardBars">
+                ${topRows.map(([name, votes]) => {
+                  const pct = s.totalVotes ? Math.round((votes / s.totalVotes) * 100) : 0;
+                  const win = s.winners.includes(name);
+                  return `
+                    <div class="bar-row ${win ? 'winner' : ''}">
+                      <span>${esc(name)}</span>
+                      <div class="bar-track"><div class="bar-fill" data-pct="${pct}"></div></div>
+                      <span>${votes} (${pct}%)</span>
+                    </div>`;
+                }).join('')}
+              </div>
+              <div class="penalty-box">🥂 ${isTie ? 'Sten-saks-papir mellem vinderne — taberen tager opgaven: ' : ''}${esc(a.penalty)}</div>
+            `}
+          `;
+          if (revealed) {
+            requestAnimationFrame(() => {
+              document.querySelectorAll('.bar-fill').forEach(el => {
+                el.style.width = Math.max(6, Number(el.dataset.pct || 0)) + '%';
+              });
+            });
+          }
+          return;
+        }
+
+        if (s.type === 'finale') {
+          stage.innerHTML = `
+            <div class="pill-badge">🎆 TAK FOR SHOWET</div>
+            <h1 class="big-title">Skål &amp; Godt Nytår 2027! 🥂</h1>
+            <div class="rules-grid">
+              <div class="rule-box">
+                <div class="num">👑 Flest stemmer i alt</div>
+                <p><strong>${esc(s.mostVoted[0])}</strong> fik ${s.mostVoted[1]} stemmer på tværs af alle 6 Awards!</p>
+              </div>
+              <div class="rule-box">
+                <div class="num">🏆 Flest Awards vundet</div>
+                <p><strong>${esc(s.mostWins[0])}</strong> tog ${s.mostWins[1]} ${s.mostWins[1] === 1 ? 'sejr' : 'sejre'} hjem i nat!</p>
+              </div>
+              <div class="rule-box">
+                <div class="num">👀 Hemmelige selv-stemmer</div>
+                <p><strong>${s.selfVotes}</strong> i rummet stemte på sig selv. I ved hvem I er.</p>
+              </div>
+            </div>
+            <div class="drink-rule">🥂 Alle fylder glassene op — sidste fælles skål for et vildt 2027!</div>
+          `;
+          burstConfetti(180);
+          sfxReveal();
+        }
+      }
+
+      function advance() {
+        const s = slides[idx];
+        if (isRevealable(s) && !revealed) {
+          revealed = true;
+          stopTimer();
+          renderSlide();
+          if (s.type === 'r1_card' && s.card.isAi) {
+            sfxAiTrap();
+          } else {
+            sfxReveal();
+            burstConfetti(s.type === 'r3_award' ? 140 : 75);
+          }
+          return;
+        }
+        if (idx < slides.length - 1) {
+          idx++;
+          revealed = false;
+          renderSlide();
+        } else {
+          burstConfetti(160);
+          sfxReveal();
+        }
+      }
+
+      function goBack() {
+        if (revealed) {
+          revealed = false;
+          renderSlide();
+        } else if (idx > 0) {
+          idx--;
+          revealed = false;
+          renderSlide();
+        }
+      }
+
+      document.getElementById('nextBtn').addEventListener('click', advance);
+      document.getElementById('prevBtn').addEventListener('click', goBack);
+
+      document.getElementById('soundBtn').addEventListener('click', () => {
+        soundOn = !soundOn;
+        document.getElementById('soundBtn').textContent = soundOn ? '🔊 Lyd' : '🔇 Lyd fra';
+      });
+
+      document.getElementById('fsBtn').addEventListener('click', () => {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+        else document.exitFullscreen?.().catch(() => {});
+      });
+
+      // Chaos overlay
+      const chaosModal = document.getElementById('chaosModal');
+      function showChaos() {
+        const c = D.chaosCards[chaosIdx % D.chaosCards.length];
+        chaosIdx++;
+        document.getElementById('chaosTitle').textContent = c.title;
+        document.getElementById('chaosBody').textContent = c.body;
+        chaosModal.classList.add('open');
+        sfxAiTrap();
+      }
+      document.getElementById('chaosBtn').addEventListener('click', showChaos);
+      document.getElementById('chaosAnotherBtn').addEventListener('click', showChaos);
+      document.getElementById('chaosCloseBtn').addEventListener('click', () => chaosModal.classList.remove('open'));
+      chaosModal.addEventListener('click', (e) => { if (e.target === chaosModal) chaosModal.classList.remove('open'); });
+
+      // Tastatur-styring til TV/bærbar
+      document.addEventListener('keydown', (e) => {
+        if (!document.getElementById('stageWrap').classList.contains('active')) return;
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        if (e.key === 'Escape' && chaosModal.classList.contains('open')) {
+          chaosModal.classList.remove('open');
+          return;
+        }
+        if (chaosModal.classList.contains('open')) return;
+        if (e.code === 'Space' || e.key === 'ArrowRight' || e.key === 'Enter') {
+          e.preventDefault();
+          advance();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goBack();
+        } else if (e.key === 'k' || e.key === 'K') {
+          showChaos();
+        } else if (e.key === 'f' || e.key === 'F') {
+          document.getElementById('fsBtn').click();
+        } else if (e.key === 'm' || e.key === 'M') {
+          document.getElementById('soundBtn').click();
+        } else if (e.key === 't' || e.key === 'T') {
+          const btn = document.getElementById('startTimerBtn');
+          if (btn) btn.click();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
