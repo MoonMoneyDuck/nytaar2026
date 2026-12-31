@@ -130,11 +130,13 @@ window.NYTAAR_DATA = {
   tiebreakers: [
     {
       title: '⏱️ 10 SEKUNDER I HOVEDET',
-      body: 'Finalisterne lukker øjnene. Værten starter stopuret — råb "NU!" når du tror der er gået præcis 10,0 sekunder. Tættest på vinder gaven!'
+      body: 'Finalisterne lukker øjnene. Værten trykker "Start 10s stopur" — råb "NU!" når du tror der er gået præcis 10,00 sekunder. Tættest på vinder gaven!',
+      hasStopwatch: true
     },
     {
       title: '✊✋✌️ STEN-SAKS-PAPIR (BEDST UD AF 3)',
-      body: 'Rejs jer op foran TV’et! Klassisk sten-saks-papir — første person til 2 sejre tager aftenens gave med hjem!'
+      body: 'Rejs jer op foran TV’et! Klassisk sten-saks-papir — første person til 2 sejre tager aftenens gave med hjem!',
+      maxPlayers: 2
     },
     {
       title: '📸 2026-BILLEDE-JAGT',
@@ -149,8 +151,8 @@ window.NYTAAR_DATA = {
       body: 'Hver finalist har 10 sekunder til at holde den bedste nytårstale for 2027. Resten af stuen peger på 3-2-1 — flest fingre vinder gaven!'
     },
     {
-      title: '🧠 HURTIGT GÆT: DAGEN I ÅR',
-      body: 'Finalisterne skriver et tal fra 1 til 100 i hemmelighed. Værten trækker et tilfældigt tal — tættest på vinder aftenens gave!'
+      title: '🎯 GÆT ET TAL (1–100)',
+      body: 'Finalisterne skriver et tal fra 1 til 100 i hemmelighed. Værten trykker "Træk tal" — tættest på vinder aftenens gave!'
     }
   ]
 };
@@ -158,6 +160,7 @@ window.NYTAAR_DATA = {
 // Hjælpefunktion til Supabase RPC-kald
 window.nytaarRpc = async function (fn, args) {
   const C = window.NYTAAR_CONFIG || {};
+  if (!C.url || !C.anon) throw new Error('Mangler config.js (Supabase-opsætning)');
   const headers = { 'Content-Type': 'application/json', apikey: C.anon };
   if (/^eyJ/.test(C.anon || '')) headers.Authorization = 'Bearer ' + C.anon;
   const res = await fetch(C.url.replace(/\/$/, '') + '/rest/v1/rpc/' + fn, {

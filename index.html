@@ -451,8 +451,8 @@
     (function () {
       'use strict';
       const D = window.NYTAAR_DATA;
-      const DRAFT_KEY = 'nytaar2026.draft.v1';
       const DEMO_MODE = new URLSearchParams(location.search).get('demo') === '1';
+      const DRAFT_KEY = DEMO_MODE ? 'nytaar2026.draft.demo.v1' : 'nytaar2026.draft.v1';
 
       const state = {
         person: '',
@@ -563,7 +563,7 @@
         block.id = 'award_' + a.id;
         const title = document.createElement('p');
         title.className = 'award-title';
-        title.textContent = (idx + 5) + '. ' + a.emoji + ' ' + a.title;
+        title.textContent = (idx + 1) + '. ' + a.emoji + ' ' + a.title;
         const grid = document.createElement('div');
         grid.className = 'chip-grid';
         D.people.forEach(name => {
@@ -629,7 +629,7 @@
         }
         for (const a of D.awards) {
           if (!state.awards[a.id]) {
-            return showError('Vælg en vinder til: "' + a.short + '"', 'sec-awards');
+            return showError('Vælg en vinder til: "' + a.short + '"', 'award_' + a.id);
           }
         }
 
