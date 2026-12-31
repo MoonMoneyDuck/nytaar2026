@@ -124,6 +124,34 @@ window.NYTAAR_DATA = {
       title: '⚡ NYTÅRS-KAOS: SKÅL FOR 2027',
       body: 'Alle rejser sig op, giver en high-five til den person de glæder sig mest til at drikke med i 2027, og tager 2 store tåre!'
     }
+  ],
+
+  // Sudden-death tiebreakers hvis 2+ deler 1. pladsen i finalen
+  tiebreakers: [
+    {
+      title: '⏱️ 10 SEKUNDER I HOVEDET',
+      body: 'Finalisterne lukker øjnene. Værten starter stopuret — råb "NU!" når du tror der er gået præcis 10,0 sekunder. Tættest på vinder gaven!'
+    },
+    {
+      title: '✊✋✌️ STEN-SAKS-PAPIR (BEDST UD AF 3)',
+      body: 'Rejs jer op foran TV’et! Klassisk sten-saks-papir — første person til 2 sejre tager aftenens gave med hjem!'
+    },
+    {
+      title: '📸 2026-BILLEDE-JAGT',
+      body: 'Frem med mobilen! Den første finalist der finder og viser et billede fra 2026 med en drink eller øl i hånden, vinder gaven!'
+    },
+    {
+      title: '🌍 LANDE PÅ SKIFT (3 SEK. PR. TUR)',
+      body: 'Nævn et land på skift — ingen gentagelser. Tøver du over 3 sekunder eller gentager et land, er du ude. Sidste tilbage vinder!'
+    },
+    {
+      title: '🥂 10-SEKUNDERS NYTÅRSTALE',
+      body: 'Hver finalist har 10 sekunder til at holde den bedste nytårstale for 2027. Resten af stuen peger på 3-2-1 — flest fingre vinder gaven!'
+    },
+    {
+      title: '🧠 HURTIGT GÆT: DAGEN I ÅR',
+      body: 'Finalisterne skriver et tal fra 1 til 100 i hemmelighed. Værten trækker et tilfældigt tal — tættest på vinder aftenens gave!'
+    }
   ]
 };
 

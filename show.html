@@ -297,6 +297,306 @@
       background: rgba(255, 82, 108, 0.18);
       color: #ffd0d8;
     }
+    .mini-btn.scores {
+      border-color: rgba(242, 201, 107, 0.55);
+      background: rgba(242, 201, 107, 0.14);
+      color: var(--gold-bright);
+    }
+
+    /* Quick-Score Dock under revealed cards */
+    .score-dock {
+      width: 100%;
+      max-width: 1040px;
+      margin: 14px auto 0;
+      padding: 14px 18px;
+      border-radius: 20px;
+      background: rgba(16, 16, 32, 0.92);
+      border: 1.5px solid rgba(242, 201, 107, 0.34);
+      text-align: left;
+    }
+    .score-dock-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .score-dock-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+    .score-dock-actions {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .score-action-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 13px;
+      font: 700 12.5px/1 'Plus Jakarta Sans', system-ui, sans-serif;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .score-action-btn:hover { border-color: var(--gold); }
+    .score-action-btn.special {
+      border-color: rgba(242, 201, 107, 0.5);
+      background: rgba(242, 201, 107, 0.12);
+      color: var(--gold-bright);
+    }
+    .score-action-btn.special.got-pt {
+      background: linear-gradient(135deg, var(--gold), #d99b2e);
+      border-color: var(--gold-bright);
+      color: #161006;
+      box-shadow: 0 4px 16px rgba(242, 201, 107, 0.35);
+    }
+    .score-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .score-chip {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 8px 13px;
+      font: 700 14.5px/1 'Plus Jakarta Sans', system-ui, sans-serif;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    .score-chip:hover { border-color: rgba(242, 201, 107, 0.6); }
+    .score-chip:active { transform: scale(0.96); }
+    .score-chip .pt-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .score-chip.got-pt {
+      background: linear-gradient(135deg, rgba(56, 217, 150, 0.28), rgba(56, 217, 150, 0.14));
+      border-color: var(--green);
+      color: #d7ffec;
+      box-shadow: 0 4px 14px rgba(56, 217, 150, 0.24);
+    }
+    .score-chip.got-pt .pt-badge {
+      background: var(--green);
+      color: #082015;
+    }
+
+    /* Standings & Podium */
+    .standings-list {
+      width: 100%;
+      max-width: 820px;
+      display: grid;
+      gap: 9px;
+      margin: 14px auto;
+      text-align: left;
+    }
+    .standing-row {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 16px;
+      border-radius: 15px;
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .standing-row.rank-1 {
+      background: linear-gradient(135deg, rgba(242, 201, 107, 0.22), rgba(214, 152, 40, 0.08));
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      font-size: 21px;
+    }
+    .standing-rank {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-weight: 900;
+      text-align: center;
+      color: var(--gold);
+    }
+    .standing-pts {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-weight: 800;
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+    .standing-adj {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .adj-btn {
+      appearance: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--ink);
+      font: 800 18px/1 'Outfit', system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .adj-btn:hover { border-color: var(--gold); background: rgba(242, 201, 107, 0.2); }
+
+    .winner-hero {
+      width: 100%;
+      max-width: 920px;
+      margin: 10px auto 16px;
+      padding: clamp(22px, 3.5vw, 38px) 28px;
+      border-radius: 30px;
+      background: linear-gradient(145deg, rgba(242, 201, 107, 0.26), rgba(255, 82, 108, 0.14) 60%, rgba(20, 20, 40, 0.94));
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 24px 80px rgba(242, 201, 107, 0.28);
+      animation: popIn 0.4s cubic-bezier(.2, 1.3, .4, 1);
+    }
+    .winner-hero .winner-kicker {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+    .winner-hero .winner-name {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: clamp(46px, 7vw, 84px);
+      font-weight: 900;
+      line-height: 1.04;
+      margin: 8px 0;
+      background: linear-gradient(135deg, #ffffff 10%, var(--gold-bright) 55%, var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .winner-hero .winner-sub {
+      font-size: clamp(18px, 2.2vw, 25px);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .tie-hero {
+      width: 100%;
+      max-width: 920px;
+      margin: 10px auto 16px;
+      padding: 28px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(255, 82, 108, 0.24), rgba(242, 201, 107, 0.14));
+      border: 2.5px solid var(--coral);
+      box-shadow: 0 24px 80px rgba(255, 82, 108, 0.28);
+      animation: popIn 0.35s ease;
+    }
+    .tie-hero h2 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: clamp(32px, 5vw, 56px);
+      margin: 6px 0 10px;
+      color: #ffd0d8;
+    }
+    .tie-hero p {
+      font-size: clamp(18px, 2.2vw, 24px);
+      margin: 0 0 18px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .podium-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto 14px;
+    }
+    .podium-card {
+      background: var(--panel);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 16px 14px;
+    }
+    .podium-card.p1 {
+      border-color: var(--gold);
+      background: rgba(242, 201, 107, 0.14);
+    }
+    .podium-card .medal { font-size: 28px; }
+    .podium-card .pname {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      margin: 4px 0 2px;
+    }
+    .podium-card .ppts { font-size: 15px; color: var(--gold-bright); font-weight: 700; }
+
+    .mini-stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      width: 100%;
+      max-width: 920px;
+      margin: 8px auto 0;
+    }
+    .mini-stat {
+      background: rgba(18, 18, 34, 0.72);
+      border: 1px solid rgba(242, 201, 107, 0.2);
+      border-radius: 16px;
+      padding: 12px 15px;
+      text-align: left;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .mini-stat strong { color: var(--gold-bright); display: block; font-size: 15.5px; margin-bottom: 2px; }
+
+    .score-modal-card {
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, #16162d, #0d0d1d);
+      border: 2px solid var(--gold);
+      border-radius: 28px;
+      padding: 28px 26px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.65);
+      animation: popIn 0.22s ease;
+    }
+    .score-modal-card h2 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 30px;
+      margin: 0 0 6px;
+      color: var(--gold-bright);
+      text-align: center;
+    }
+    .tiebreak-winners {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin: 20px 0 16px;
+    }
+    .tiebreak-rand {
+      display: inline-block;
+      margin: 0 auto 14px;
+      padding: 8px 18px;
+      border-radius: 12px;
+      background: rgba(242, 201, 107, 0.14);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+    }
 
     .stage-main {
       display: flex;
@@ -647,6 +947,7 @@
     @media (max-width: 700px) {
       .bar-row { grid-template-columns: 120px 1fr 70px; font-size: 16px; }
       .status-grid { grid-template-columns: 1fr; }
+      .podium-grid { grid-template-columns: 1fr; }
       .key-hints { display: none; }
     }
   </style>
@@ -697,6 +998,10 @@
       </div>
 
       <div class="err-msg" id="lobbyErr"></div>
+      <div id="savedScoresNotice" style="display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;margin-bottom:14px;border-radius:14px;background:rgba(242,201,107,0.1);border:1px solid rgba(242,201,107,0.35);font-size:14px;color:var(--gold-bright);">
+        <span id="savedScoresText">Gemte point fra tidligere er klar.</span>
+        <button type="button" class="score-action-btn" id="lobbyResetScoresBtn">🗑️ Nulstil point</button>
+      </div>
       <div style="display:flex; gap:12px; flex-wrap:wrap;">
         <button type="button" class="btn-gold" id="startShowBtn" style="flex:1;min-width:240px;">🥂 START NYTÅRSSHOWET 2026</button>
         <button type="button" class="btn-ghost" id="lobbyDemoBtn">Test demo</button>
@@ -713,6 +1018,7 @@
       </div>
       <div class="nav-jumps" id="navJumps"></div>
       <div class="top-actions">
+        <button type="button" class="mini-btn scores" id="scoresBtn">🏆 Stilling (S)</button>
         <button type="button" class="mini-btn chaos" id="chaosBtn">⚡ Kaos (K)</button>
         <button type="button" class="mini-btn" id="soundBtn">🔊 Lyd</button>
         <button type="button" class="mini-btn" id="fsBtn">⛶ Fuld skærm</button>
@@ -722,7 +1028,7 @@
     <main class="stage-main" id="stageMain"></main>
 
     <footer class="bottombar">
-      <div class="key-hints">Taster: <strong>Space / →</strong> næste eller afslør • <strong>←</strong> tilbage • <strong>T</strong> timer • <strong>K</strong> kaos-kort • <strong>F</strong> fuld skærm</div>
+      <div class="key-hints">Taster: <strong>Space / →</strong> næste eller afslør • <strong>←</strong> tilbage • <strong>S</strong> stilling • <strong>T</strong> timer • <strong>K</strong> kaos-kort • <strong>F</strong> fuld skærm</div>
       <div class="stage-btns">
         <button type="button" class="btn-ghost" id="prevBtn">← Tilbage</button>
         <button type="button" class="btn-gold" id="nextBtn">Næste →</button>
@@ -742,6 +1048,36 @@
     </div>
   </div>
 
+  <!-- SCOREBOARD OVERLAY -->
+  <div class="modal-bg" id="scoresModal">
+    <div class="score-modal-card">
+      <h2>🏆 Live Stilling — Kampen om gaven</h2>
+      <p style="text-align:center;color:var(--muted);margin:0 0 14px;font-size:14.5px;">Justér manuelt med + / − for bonuspoint (fx kaos-kort) eller ret en fejl.</p>
+      <div class="standings-list" id="modalStandings"></div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+        <button type="button" class="btn-ghost btn-danger" id="resetScoresModalBtn">🗑️ Nulstil alle point</button>
+        <button type="button" class="btn-gold" id="scoresCloseBtn">Luk (Esc)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUDDEN-DEATH TIEBREAKER OVERLAY -->
+  <div class="modal-bg" id="tiebreakModal">
+    <div class="chaos-card" style="border-color:var(--gold);max-width:820px;">
+      <div class="pill-badge" style="margin-bottom:12px;">⚡ SUDDEN-DEATH FINALE OM GAVEN</div>
+      <h2 id="tbTitle" style="color:var(--gold-bright);"></h2>
+      <p id="tbBody"></p>
+      <div id="tbFinalistsLabel" style="font-size:16px;font-weight:700;color:var(--gold-bright);margin-bottom:8px;"></div>
+      <div id="tbRandResult" style="display:none;" class="tiebreak-rand"></div>
+      <div class="tiebreak-winners" id="tbWinnerBtns"></div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:10px;">
+        <button type="button" class="btn-ghost" id="tbNextDuelBtn">🎲 Ny duel</button>
+        <button type="button" class="btn-ghost" id="tbRandNumBtn">🎯 Træk tal (1–100)</button>
+        <button type="button" class="btn-ghost" id="tbCloseBtn">Luk (Esc)</button>
+      </div>
+    </div>
+  </div>
+
   <script src="config.js"></script>
   <script src="data.js"></script>
   <script>
@@ -749,6 +1085,7 @@
       'use strict';
       const D = window.NYTAAR_DATA;
       const PIN_KEY = 'nytaar2026.hostpin';
+      const SCORE_KEY = 'nytaar2026.scores.v1';
 
       let hostPin = '';
       try { hostPin = sessionStorage.getItem(PIN_KEY) || ''; } catch (e) {}
@@ -760,7 +1097,187 @@
       let timerHandle = null;
       let timerLeft = 0;
       let chaosIdx = 0;
+      let tbIdx = 0;
       let missingNames = D.people.slice();
+      let isDemoShow = false;
+      let allPlayers = D.people.slice();
+
+      function emptyScoreState() {
+        return { slides: {}, special: {}, bonus: {}, tieWinner: null };
+      }
+      let scoreState = emptyScoreState();
+
+      function simpleHash(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(36);
+      }
+
+      function loadSavedScores() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(SCORE_KEY) || 'null');
+          if (raw && typeof raw === 'object') {
+            return {
+              slides: raw.slides && typeof raw.slides === 'object' ? raw.slides : {},
+              special: raw.special && typeof raw.special === 'object' ? raw.special : {},
+              bonus: raw.bonus && typeof raw.bonus === 'object' ? raw.bonus : {},
+              tieWinner: typeof raw.tieWinner === 'string' ? raw.tieWinner : null
+            };
+          }
+        } catch (e) {}
+        return emptyScoreState();
+      }
+
+      function saveScores() {
+        if (isDemoShow) return;
+        try { localStorage.setItem(SCORE_KEY, JSON.stringify(scoreState)); } catch (e) {}
+      }
+
+      function hasAnyScoreData(st) {
+        const s = st || scoreState;
+        if (s.tieWinner) return true;
+        if (Object.values(s.slides || {}).some(arr => Array.isArray(arr) && arr.length > 0)) return true;
+        if (Object.values(s.special || {}).some(Boolean)) return true;
+        if (Object.values(s.bonus || {}).some(v => Number(v) !== 0)) return true;
+        return false;
+      }
+
+      function getSlideScoreMeta(s) {
+        if (s.type === 'r1_card') {
+          if (s.card.isAi) {
+            return {
+              key: s.scoreKey,
+              ptsPerGuess: 2,
+              label: '🤖 Hvem råbte "AI!"? (+2 point)',
+              eligible: allPlayers.slice(),
+              specialPerson: null,
+              specialLabel: ''
+            };
+          }
+          return {
+            key: s.scoreKey,
+            ptsPerGuess: 1,
+            label: '🎯 Hvem gættede rigtigt? (+1 point)',
+            eligible: allPlayers.filter(p => p !== s.card.author),
+            specialPerson: s.card.author,
+            specialLabel: '🎭 ' + s.card.author + ' snød alle (+2 pt)'
+          };
+        }
+        if (s.type === 'r2_card') {
+          return {
+            key: s.scoreKey,
+            ptsPerGuess: 1,
+            label: '🎯 Hvem gættede løgnen? (+1 point)',
+            eligible: allPlayers.filter(p => p !== s.person),
+            specialPerson: s.person,
+            specialLabel: '🎭 ' + s.person + ' snød flertallet (+2 pt)'
+          };
+        }
+        if (s.type === 'r3_award') {
+          return {
+            key: s.scoreKey,
+            ptsPerGuess: 1,
+            label: '🎯 Hvem gættede award-vinderen? (+1 point)',
+            eligible: allPlayers.slice(),
+            specialPerson: null,
+            specialLabel: ''
+          };
+        }
+        return null;
+      }
+
+      function getScores() {
+        const totals = {};
+        allPlayers.forEach(p => { totals[p] = 0; });
+
+        // Point fra slides i nuværende deck
+        const metaByKey = {};
+        slides.forEach(s => {
+          const m = getSlideScoreMeta(s);
+          if (m) metaByKey[m.key] = m;
+        });
+
+        Object.entries(scoreState.slides || {}).forEach(([k, winners]) => {
+          if (!Array.isArray(winners)) return;
+          const m = metaByKey[k];
+          const pts = m ? m.ptsPerGuess : (/^r1_ai_/.test(k) ? 2 : 1);
+          winners.forEach(p => {
+            if (totals[p] == null) totals[p] = 0;
+            totals[p] += pts;
+          });
+        });
+
+        Object.entries(scoreState.special || {}).forEach(([k, on]) => {
+          if (!on) return;
+          const m = metaByKey[k];
+          const person = m && m.specialPerson;
+          if (person) {
+            if (totals[person] == null) totals[person] = 0;
+            totals[person] += 2;
+          }
+        });
+
+        Object.entries(scoreState.bonus || {}).forEach(([p, v]) => {
+          const n = Number(v) || 0;
+          if (n !== 0) {
+            if (totals[p] == null) totals[p] = 0;
+            totals[p] += n;
+          }
+        });
+
+        return totals;
+      }
+
+      function getRanked() {
+        const totals = getScores();
+        const maxPts = Math.max(0, ...Object.values(totals));
+        return allPlayers
+          .map(name => ({
+            name,
+            pts: totals[name] || 0,
+            wonTiebreak: scoreState.tieWinner === name && (totals[name] || 0) === maxPts
+          }))
+          .sort((a, b) => {
+            if (b.pts !== a.pts) return b.pts - a.pts;
+            if (a.wonTiebreak !== b.wonTiebreak) return a.wonTiebreak ? -1 : 1;
+            return a.name.localeCompare(b.name, 'da');
+          });
+      }
+
+      function getLeaders() {
+        const ranked = getRanked();
+        if (!ranked.length) return [];
+        if (ranked[0].wonTiebreak) return [ranked[0]];
+        const topPts = ranked[0].pts;
+        return ranked.filter(r => r.pts === topPts);
+      }
+
+      function updateScoreBtn() {
+        const btn = document.getElementById('scoresBtn');
+        if (!btn) return;
+        const leaders = getLeaders();
+        if (leaders.length === 1 && (leaders[0].pts > 0 || leaders[0].wonTiebreak)) {
+          btn.textContent = '🏆 ' + leaders[0].name.split(' ')[0] + ' (' + leaders[0].pts + ')';
+        } else if (leaders.length > 1 && leaders[0].pts > 0) {
+          btn.textContent = '🏆 Uafgjort (' + leaders[0].pts + ')';
+        } else {
+          btn.textContent = '🏆 Stilling (S)';
+        }
+      }
+
+      function updateLobbyScoreNotice() {
+        const saved = loadSavedScores();
+        const notice = document.getElementById('savedScoresNotice');
+        if (!notice) return;
+        if (hasAnyScoreData(saved)) {
+          notice.style.display = 'flex';
+        } else {
+          notice.style.display = 'none';
+        }
+      }
 
       // ---------- AUDIO SYNTH (ingen eksterne lydfiler) ----------
       let audioCtx = null;
@@ -976,6 +1493,7 @@
       async function openLobby() {
         document.getElementById('gateScreen').style.display = 'none';
         document.getElementById('lobbyScreen').style.display = 'flex';
+        updateLobbyScoreNotice();
         await refreshStatus();
       }
 
@@ -1076,6 +1594,11 @@
 
       document.getElementById('demoShowBtn').addEventListener('click', () => launchShow(makeDemoRows(), true));
       document.getElementById('lobbyDemoBtn').addEventListener('click', () => launchShow(makeDemoRows(), true));
+      document.getElementById('lobbyResetScoresBtn').addEventListener('click', () => {
+        try { localStorage.removeItem(SCORE_KEY); } catch (e) {}
+        scoreState = emptyScoreState();
+        updateLobbyScoreNotice();
+      });
 
       // Auto-unlock hvis gemt i sessionStorage (eller ?demo=1)
       if (new URLSearchParams(location.search).get('demo') === '1') {
@@ -1161,12 +1684,14 @@
             section: 'Runde 1',
             num: i + 1,
             total: r1Cards.length,
+            scoreKey: (card.isAi ? 'r1_ai_' : 'r1_') + simpleHash(card.author + '|' + card.cat.id + '|' + card.text),
             card
           });
         });
 
         // Pause-kort med live selv-stemme-statistik
         deck.push({ type: 'intermission', section: 'Runde 1', selfVotes });
+        deck.push({ type: 'standings', section: 'Runde 1', afterRound: 'Runde 1', subtitle: 'Hvem fører jagten på aftenens gave efter Runde 1?' });
 
         // Runde 2: 2 Sandheder & 1 Løgn
         deck.push({ type: 'r2_intro', section: 'Runde 2' });
@@ -1178,10 +1703,13 @@
             section: 'Runde 2',
             num: i + 1,
             total: r2Rows.length,
+            scoreKey: 'r2_' + r.person,
             person: r.person,
             items: shuffle(items)
           });
         });
+
+        deck.push({ type: 'standings', section: 'Runde 2', afterRound: 'Runde 2', subtitle: 'Stillingen før finalerunden — alt kan stadig afgøres i 2026 Awards!' });
 
         // Runde 3: 2026 Awards
         deck.push({ type: 'r3_intro', section: 'Runde 3' });
@@ -1202,6 +1730,7 @@
             section: 'Runde 3',
             num: i + 1,
             total: D.awards.length,
+            scoreKey: 'r3_' + award.id,
             award,
             sorted,
             winners,
@@ -1225,6 +1754,10 @@
       }
 
       function launchShow(rows, isDemo) {
+        isDemoShow = !!isDemo;
+        const extra = rows.map(r => r.person).filter(p => !D.people.includes(p));
+        allPlayers = D.people.concat(extra);
+        scoreState = isDemoShow ? emptyScoreState() : loadSavedScores();
         slides = buildDeck(rows, isDemo);
         idx = 0;
         revealed = false;
@@ -1232,6 +1765,7 @@
         document.getElementById('lobbyScreen').style.display = 'none';
         document.getElementById('stageWrap').classList.add('active');
         buildJumpNav();
+        updateScoreBtn();
         renderSlide();
         burstConfetti(90);
       }
@@ -1258,7 +1792,93 @@
       }
 
       function isRevealable(slide) {
-        return slide.type === 'r1_card' || slide.type === 'r2_card' || slide.type === 'r3_award';
+        return slide.type === 'r1_card' || slide.type === 'r2_card' || slide.type === 'r3_award' || slide.type === 'finale';
+      }
+
+      function renderScoreDock(slide) {
+        const meta = getSlideScoreMeta(slide);
+        if (!meta) return '';
+        const totals = getScores();
+        const awarded = new Set(scoreState.slides[meta.key] || []);
+        const specialOn = !!scoreState.special[meta.key];
+        const allPicked = meta.eligible.length > 0 && meta.eligible.every(p => awarded.has(p));
+
+        return `
+          <div class="score-dock" id="scoreDock">
+            <div class="score-dock-head">
+              <span class="score-dock-title">${esc(meta.label)}</span>
+              <div class="score-dock-actions">
+                ${meta.specialPerson ? `
+                  <button type="button" class="score-action-btn special ${specialOn ? 'got-pt' : ''}" data-act="special">
+                    ${specialOn ? '✓ ' : ''}${esc(meta.specialLabel)}
+                  </button>
+                ` : ''}
+                <button type="button" class="score-action-btn" data-act="all">${allPicked ? 'Fjern alle' : 'Alle (+' + meta.ptsPerGuess + ')'}</button>
+                ${awarded.size || specialOn ? `<button type="button" class="score-action-btn" data-act="clear">Ryd</button>` : ''}
+              </div>
+            </div>
+            <div class="score-chips">
+              ${meta.eligible.map(name => {
+                const got = awarded.has(name);
+                return `
+                  <button type="button" class="score-chip ${got ? 'got-pt' : ''}" data-player="${esc(name)}">
+                    <span>${got ? '✓ ' : ''}${esc(name)}</span>
+                    <span class="pt-badge">${totals[name] || 0}</span>
+                  </button>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }
+
+      function bindScoreDock(slide) {
+        const dock = document.getElementById('scoreDock');
+        if (!dock) return;
+        const meta = getSlideScoreMeta(slide);
+        if (!meta) return;
+
+        function refreshDock() {
+          saveScores();
+          updateScoreBtn();
+          const tmp = document.createElement('div');
+          tmp.innerHTML = renderScoreDock(slide);
+          const fresh = tmp.firstElementChild;
+          dock.replaceWith(fresh);
+          bindScoreDock(slide);
+        }
+
+        dock.querySelectorAll('.score-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            btn.blur();
+            const name = btn.dataset.player;
+            const cur = new Set(scoreState.slides[meta.key] || []);
+            if (cur.has(name)) cur.delete(name);
+            else { cur.add(name); playTone(740, 0.06, 'sine', 0.08, 0); }
+            scoreState.slides[meta.key] = Array.from(cur);
+            scoreState.tieWinner = null;
+            refreshDock();
+          });
+        });
+
+        dock.querySelectorAll('.score-action-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            btn.blur();
+            const act = btn.dataset.act;
+            if (act === 'special') {
+              scoreState.special[meta.key] = !scoreState.special[meta.key];
+              if (scoreState.special[meta.key]) playTone(880, 0.1, 'triangle', 0.12, 0);
+            } else if (act === 'all') {
+              const cur = new Set(scoreState.slides[meta.key] || []);
+              const allPicked = meta.eligible.every(p => cur.has(p));
+              scoreState.slides[meta.key] = allPicked ? [] : meta.eligible.slice();
+              if (!allPicked) playTone(780, 0.09, 'triangle', 0.1, 0);
+            } else if (act === 'clear') {
+              scoreState.slides[meta.key] = [];
+              scoreState.special[meta.key] = false;
+            }
+            scoreState.tieWinner = null;
+            refreshDock();
+          });
+        });
       }
 
       function renderSlide() {
@@ -1268,13 +1888,15 @@
         document.getElementById('roundLabel').textContent = s.section.toUpperCase();
         document.getElementById('slideCounter').textContent = (idx + 1) + ' / ' + slides.length;
         document.querySelectorAll('.jump-btn').forEach(b => b.classList.toggle('active', b.dataset.section === s.section));
+        updateScoreBtn();
 
         document.getElementById('prevBtn').disabled = idx === 0;
         const nextBtn = document.getElementById('nextBtn');
         if (isRevealable(s) && !revealed) {
           nextBtn.textContent = s.type === 'r1_card' ? '👀 Afslør forfatteren'
             : s.type === 'r2_card' ? '🚨 Afslør løgnen'
-            : '🏆 Afslør vinderen';
+            : s.type === 'r3_award' ? '🏆 Afslør vinderen'
+            : '🎁 Afslør aftenens vinder!';
         } else if (idx === slides.length - 1) {
           nextBtn.textContent = '🎆 Fyrværkeri!';
         } else {
@@ -1288,14 +1910,14 @@
 
         if (s.type === 'intro') {
           stage.innerHTML = `
-            <div class="pill-badge">${s.isDemo ? '✨ DEMO-TILSTAND • ' : ''}🥂 VELKOMMEN TIL FESTEN</div>
+            <div class="pill-badge">${s.isDemo ? '✨ DEMO-TILSTAND • ' : ''}🎁 KAMPEN OM AFTENENS GAVE</div>
             <h1 class="big-title">Nytårsshowet 2026</h1>
-            <p class="sub-lead">3 runder. Nul filter. Alle jeres svar fra 2026 — live på skærmen.</p>
+            <p class="sub-lead">3 runder. Nul filter. Flest point i nat løber med <strong>aftenens gave</strong> — og forkerte gæt koster tåre!</p>
             <div class="guest-pills">${s.participants.map(p => `<span class="guest-pill">${esc(p)}</span>`).join('')}</div>
             <div class="rules-grid">
-              <div class="rule-box"><div class="num">01</div><p><strong>Forkert gæt = 2 tåre.</strong> Ingen diskussion, kun hurtig pegefinger på 3-2-1.</p></div>
-              <div class="rule-box"><div class="num">02</div><p><strong>Snyd hele stuen?</strong> Så deler du 4 tåre ud til hvem du vil.</p></div>
-              <div class="rule-box"><div class="num">03</div><p><strong>Pas på AI-fælderne!</strong> Der er 3 falske kort gemt i Runde 1.</p></div>
+              <div class="rule-box"><div class="num">🎯 +1 point</div><p><strong>Rigtigt gæt = +1 point!</strong> Forkert gæt = 2 tåre. Hurtig pegefinger på 3-2-1.</p></div>
+              <div class="rule-box"><div class="num">🎭 +2 point</div><p><strong>Snyd stuen = +2 point</strong> (og del 4 tåre ud). Spotter du en af de 3 AI-fælder? <strong>+2 point!</strong></p></div>
+              <div class="rule-box"><div class="num">🎁 Vinderen</div><p><strong>Flest point vinder gaven!</strong> Ved uafgjort i finalen: Sudden-Death duel foran TV’et.</p></div>
             </div>
           `;
           return;
@@ -1306,7 +1928,7 @@
             <div class="pill-badge">🔥 RUNDE 1 AF 3</div>
             <h1 class="big-title">Hvem skrev det?</h1>
             <p class="sub-lead">Et anonymt svar fra 2026 dukker op på skærmen. Diskutér — og på <strong>3-2-1</strong> peger alle på forfatteren.</p>
-            <div class="drink-rule">🍻 Forkert gæt = 2 tåre &nbsp;•&nbsp; Gætter INGEN rigtigt = forfatteren deler 4 tåre ud &nbsp;•&nbsp; 🤖 AI-fælde = ALLE drikker 3 tåre!</div>
+            <div class="drink-rule">🎯 Rigtigt gæt = +1 pt &nbsp;•&nbsp; Forkert = 2 tåre &nbsp;•&nbsp; Gætter INGEN rigtigt = forfatteren får +2 pt &amp; deler 4 tåre ud &nbsp;•&nbsp; 🤖 AI-fælde = +2 pt til dem der råbte AI (alle drikker 3 tåre)!</div>
           `;
           return;
         }
@@ -1319,32 +1941,58 @@
               revealHtml = `
                 <div class="reveal-box ai">
                   <div class="reveal-name">🤖 AI-FÆLDE!</div>
-                  <div class="reveal-sub">Ingen af jer skrev det — I blev snydt! ALLE i rummet drikker 3 tåre! 🍻</div>
+                  <div class="reveal-sub">Ingen af jer skrev det! ALLE drikker 3 tåre — men råbte du “AI!”, får du +2 point!</div>
                 </div>`;
             } else {
               revealHtml = `
                 <div class="reveal-box human">
                   <div class="reveal-name">${esc(c.author)}</div>
-                  <div class="reveal-sub">Forkert gæt = 2 tåre &nbsp;•&nbsp; Gættede ingen rigtigt? ${esc(c.author)} deler 4 tåre ud!</div>
+                  <div class="reveal-sub">Rigtigt gæt = +1 pt • Forkert = 2 tåre • Snydte ${esc(c.author)} alle? +2 pt &amp; del 4 tåre ud!</div>
                 </div>`;
             }
           }
           stage.innerHTML = `
             <div class="pill-badge">${c.cat.emoji} ${esc(c.cat.short)} &nbsp;•&nbsp; Kort ${s.num} af ${s.total}</div>
-            <div class="quote-card">
-              <p class="quote-text">“${esc(c.text)}”</p>
+            <div class="quote-card" style="${revealed ? 'padding:clamp(20px,3vw,36px);margin:10px 0 8px;' : ''}">
+              <p class="quote-text" style="${revealed ? 'font-size:clamp(24px,3.2vw,40px);' : ''}">“${esc(c.text)}”</p>
               ${revealHtml}
             </div>
-            ${!revealed ? `
+            ${revealed ? renderScoreDock(s) : `
               <div class="timer-row">
                 <span class="timer-display" id="timerDisp">15s</span>
                 <button type="button" class="btn-ghost" id="startTimerBtn">⏱ Start 15s timer (T)</button>
               </div>
-              <div class="drink-rule">På 3-2-1: Peg på forfatteren! (Eller råb “AI!” hvis I tror det er en fælde)</div>
-            ` : ''}
+              <div class="drink-rule">På 3-2-1: Peg på forfatteren! (Eller råb “AI!” for +2 point hvis I tror det er en fælde)</div>
+            `}
           `;
+          if (revealed) bindScoreDock(s);
           const tBtn = document.getElementById('startTimerBtn');
           if (tBtn) tBtn.addEventListener('click', () => startCountdown(15));
+          return;
+        }
+
+        if (s.type === 'standings') {
+          const ranked = getRanked();
+          const topPts = ranked.length ? ranked[0].pts : 0;
+          const medals = ['🥇', '🥈', '🥉'];
+          stage.innerHTML = `
+            <div class="pill-badge">📊 LIVE STILLING • EFTER ${esc(s.afterRound.toUpperCase())}</div>
+            <h1 class="big-title" style="font-size:clamp(36px,5.5vw,64px);margin-bottom:8px;">Jagten på gaven 🎁</h1>
+            <p class="sub-lead" style="margin-bottom:14px;">${esc(s.subtitle)}</p>
+            <div class="standings-list">
+              ${ranked.slice(0, 6).map((r, i) => {
+                const isLead = r.pts === topPts && topPts > 0;
+                const badge = i < 3 && r.pts > 0 ? medals[i] : (i + 1) + '.';
+                return `
+                  <div class="standing-row ${isLead ? 'rank-1' : ''}">
+                    <span class="standing-rank">${badge}</span>
+                    <span>${esc(r.name)}</span>
+                    <span class="standing-pts">${r.pts} ${r.pts === 1 ? 'point' : 'point'}</span>
+                  </div>`;
+              }).join('')}
+            </div>
+            <div class="drink-rule">💡 Tryk <strong>S</strong> når som helst for hele tabellen eller bonuspoint!</div>
+          `;
           return;
         }
 
@@ -1369,7 +2017,7 @@
             <div class="pill-badge">🎭 RUNDE 2 AF 3</div>
             <h1 class="big-title">2 sandheder &amp; 1 løgn</h1>
             <p class="sub-lead">Én person i den varme stol ad gangen. I har <strong>30 sekunder</strong> til at krydsforhøre dem — så viser alle 1, 2 eller 3 fingre for løgnen!</p>
-            <div class="drink-rule">🍻 Forkert gæt = 2 tåre &nbsp;•&nbsp; Snyd flertallet = du deler 4 tåre ud &nbsp;•&nbsp; Gennemskuet af alle = du tager 3 tåre!</div>
+            <div class="drink-rule">🎯 Rigtigt gæt = +1 pt &nbsp;•&nbsp; Forkert = 2 tåre &nbsp;•&nbsp; Snyd flertallet = +2 pt &amp; del 4 tåre ud &nbsp;•&nbsp; Gennemskuet af alle = 3 tåre!</div>
           `;
           return;
         }
@@ -1377,29 +2025,30 @@
         if (s.type === 'r2_card') {
           stage.innerHTML = `
             <div class="pill-badge">🎭 I DEN VARME STOL • ${s.num} af ${s.total}</div>
-            <h1 class="big-title" style="margin-bottom:8px;">${esc(s.person)}</h1>
+            <h1 class="big-title" style="margin-bottom:8px;${revealed ? 'font-size:clamp(34px,5vw,56px);' : ''}">${esc(s.person)}</h1>
             ${!revealed ? `
               <div class="timer-row">
                 <span class="timer-display" id="timerDisp">30s</span>
                 <button type="button" class="btn-ghost" id="startTimerBtn">⏱ Start 30s forhør (T)</button>
               </div>
             ` : ''}
-            <div class="truth-list">
+            <div class="truth-list" style="${revealed ? 'gap:10px;margin:10px 0 8px;' : ''}">
               ${s.items.map((it, k) => {
                 const cls = revealed ? (it.isLie ? 'is-lie' : 'is-truth') : '';
                 const tag = it.isLie ? '🚨 LØGNEN!' : '✅ SANDT';
                 return `
-                  <div class="truth-card ${cls}">
-                    <div class="truth-num">${k + 1}</div>
-                    <div class="truth-text">${esc(it.text)}</div>
+                  <div class="truth-card ${cls}" style="${revealed ? 'padding:14px 20px;' : ''}">
+                    <div class="truth-num" style="${revealed ? 'width:44px;height:44px;font-size:22px;' : ''}">${k + 1}</div>
+                    <div class="truth-text" style="${revealed ? 'font-size:clamp(19px,2.2vw,27px);' : ''}">${esc(it.text)}</div>
                     <div class="truth-tag">${tag}</div>
                   </div>`;
               }).join('')}
             </div>
-            <div class="drink-rule">${revealed
-              ? `🍻 Ramte du forkert? Tag 2 tåre! Blev flertallet snydt? ${esc(s.person)} deler 4 tåre ud!`
-              : `Krydsforhør ${esc(s.person)}! På 3-2-1 viser alle 1, 2 eller 3 fingre for løgnen.`}</div>
+            ${revealed ? renderScoreDock(s) : `
+              <div class="drink-rule">Krydsforhør ${esc(s.person)}! På 3-2-1 viser alle 1, 2 eller 3 fingre for løgnen (+1 pt ved rigtigt gæt).</div>
+            `}
           `;
+          if (revealed) bindScoreDock(s);
           const tBtn = document.getElementById('startTimerBtn');
           if (tBtn) tBtn.addEventListener('click', () => startCountdown(30));
           return;
@@ -1407,10 +2056,10 @@
 
         if (s.type === 'r3_intro') {
           stage.innerHTML = `
-            <div class="pill-badge">🏆 RUNDE 3 AF 3</div>
+            <div class="pill-badge">🏆 RUNDE 3 AF 3 • FINALERUNDEN</div>
             <h1 class="big-title">2026 Awards</h1>
-            <p class="sub-lead">I har stemt anonymt på hinanden i 6 skarpe kategorier. Før vinderen afsløres, skal alle gætte hvem gruppen har valgt!</p>
-            <div class="drink-rule">🍻 Forkert gæt på vinderen = 2 tåre &nbsp;•&nbsp; Vinderen tager sin særlige award-opgave på skærmen!</div>
+            <p class="sub-lead">I har stemt anonymt på hinanden i 6 skarpe kategorier. Sidste chance for point — gæt hvem gruppen har valgt før vi afslører!</p>
+            <div class="drink-rule">🎯 Rigtigt gæt på vinderen = +1 pt &nbsp;•&nbsp; Forkert gæt = 2 tåre &nbsp;•&nbsp; Vinderen tager sin særlige award-opgave!</div>
           `;
           return;
         }
@@ -1419,37 +2068,39 @@
           const a = s.award;
           const isTie = s.winners.length > 1;
           const winTitle = s.winners.length ? s.winners.join(' & ') : 'Ingen stemmer';
-          const topRows = s.sorted.slice(0, 5);
+          const topRows = s.sorted.slice(0, 4);
           stage.innerHTML = `
             <div class="pill-badge">🏆 AWARD ${s.num} AF ${s.total}</div>
-            <div class="award-emoji">${a.emoji}</div>
-            <h1 class="big-title" style="font-size:clamp(32px,4.8vw,58px);max-width:980px;">${esc(a.title)}</h1>
+            ${!revealed ? `<div class="award-emoji">${a.emoji}</div>` : ''}
+            <h1 class="big-title" style="font-size:${revealed ? 'clamp(24px,3.2vw,40px)' : 'clamp(32px,4.8vw,58px)'};max-width:980px;margin:${revealed ? '8px 0 6px' : '14px 0 18px'};">${revealed ? a.emoji + ' ' : ''}${esc(a.title)}</h1>
             ${!revealed ? `
               <p class="sub-lead" style="margin-top:8px;">Gæt hvem der vandt før vi afslører! På 3-2-1 peger alle.</p>
-              <div class="drink-rule">🍻 Forkert gæt = 2 tåre</div>
+              <div class="drink-rule">🎯 Rigtigt gæt = +1 point &nbsp;•&nbsp; 🍻 Forkert gæt = 2 tåre</div>
             ` : `
-              <div class="reveal-box human" style="width:100%;max-width:880px;margin-top:8px;">
-                <div style="font-size:15px;font-weight:800;letter-spacing:0.12em;color:var(--gold);text-transform:uppercase;">
+              <div class="reveal-box human" style="width:100%;max-width:900px;margin-top:4px;padding:14px 22px;">
+                <div style="font-size:13.5px;font-weight:800;letter-spacing:0.12em;color:var(--gold);text-transform:uppercase;">
                   ${isTie ? '🤝 DELT 1. PLADS!' : '👑 ÅRETS VINDER'}
                 </div>
-                <div class="reveal-name">${esc(winTitle)}</div>
+                <div class="reveal-name" style="font-size:clamp(30px,4.4vw,52px);">${esc(winTitle)}</div>
               </div>
-              <div class="award-bars" id="awardBars">
+              <div class="award-bars" id="awardBars" style="margin:12px auto 10px;gap:8px;">
                 ${topRows.map(([name, votes]) => {
                   const pct = s.totalVotes ? Math.round((votes / s.totalVotes) * 100) : 0;
                   const win = s.winners.includes(name);
                   return `
-                    <div class="bar-row ${win ? 'winner' : ''}">
+                    <div class="bar-row ${win ? 'winner' : ''}" style="font-size:18px;">
                       <span>${esc(name)}</span>
-                      <div class="bar-track"><div class="bar-fill" data-pct="${pct}"></div></div>
+                      <div class="bar-track" style="height:24px;"><div class="bar-fill" data-pct="${pct}"></div></div>
                       <span>${votes} (${pct}%)</span>
                     </div>`;
                 }).join('')}
               </div>
-              <div class="penalty-box">🥂 ${isTie ? 'Sten-saks-papir mellem vinderne — taberen tager opgaven: ' : ''}${esc(a.penalty)}</div>
+              <div class="penalty-box" style="margin:6px auto 0;padding:12px 18px;font-size:clamp(15px,1.8vw,20px);">🥂 ${isTie ? 'Sten-saks-papir mellem vinderne — taberen tager opgaven: ' : ''}${esc(a.penalty)}</div>
+              ${renderScoreDock(s)}
             `}
           `;
           if (revealed) {
+            bindScoreDock(s);
             requestAnimationFrame(() => {
               document.querySelectorAll('.bar-fill').forEach(el => {
                 el.style.width = Math.max(6, Number(el.dataset.pct || 0)) + '%';
@@ -1460,27 +2111,81 @@
         }
 
         if (s.type === 'finale') {
-          stage.innerHTML = `
-            <div class="pill-badge">🎆 TAK FOR SHOWET</div>
-            <h1 class="big-title">Skål &amp; Godt Nytår 2027! 🥂</h1>
-            <div class="rules-grid">
-              <div class="rule-box">
-                <div class="num">👑 Flest stemmer i alt</div>
-                <p><strong>${esc(s.mostVoted[0])}</strong> fik ${s.mostVoted[1]} stemmer på tværs af alle 6 Awards!</p>
+          const statsStrip = `
+            <div class="mini-stats-row">
+              <div class="mini-stat"><strong>👑 Flest Award-stemmer</strong>${esc(s.mostVoted[0])} (${s.mostVoted[1]} stemmer)</div>
+              <div class="mini-stat"><strong>🏆 Flest Awards vundet</strong>${esc(s.mostWins[0])} (${s.mostWins[1]} ${s.mostWins[1] === 1 ? 'sejr' : 'sejre'})</div>
+              <div class="mini-stat"><strong>👀 Selv-stemmer</strong>${s.selfVotes} i rummet stemte på sig selv</div>
+            </div>`;
+
+          if (!revealed) {
+            stage.innerHTML = `
+              <div class="pill-badge">🎁 DEN STORE FINALE</div>
+              <h1 class="big-title">Alle point er talt op!</h1>
+              <p class="sub-lead">Trommehvirvel... Er I klar til at se, hvem der tager <strong>aftenens gave</strong> med hjem? 🎁🥂</p>
+              ${statsStrip}
+              <div class="drink-rule" style="margin-top:18px;">🥂 Fyld glassene — tryk <strong>Space</strong> for at kåre Nytårsshowet 2026’s vinder!</div>
+            `;
+            return;
+          }
+
+          const ranked = getRanked();
+          const leaders = getLeaders();
+          const isSoleWinner = leaders.length === 1;
+          const winner = leaders[0];
+
+          if (isSoleWinner) {
+            const top3 = ranked.slice(0, 3);
+            const rest = ranked.slice(3);
+            const medals = ['🥇', '🥈', '🥉'];
+            stage.innerHTML = `
+              <div class="pill-badge">🎆 VINDEREN AF NYTÅRSSHOWET 2026</div>
+              <div class="winner-hero">
+                <div class="winner-kicker">🎁 AFTENENS GAVE GÅR TIL</div>
+                <div class="winner-name">${esc(winner.name)}</div>
+                <div class="winner-sub">
+                  ${winner.pts} point ${winner.wonTiebreak ? '• ⚡ Vundet i Sudden-Death finale!' : '• Suveræn 1. plads!'} 🥂
+                </div>
               </div>
-              <div class="rule-box">
-                <div class="num">🏆 Flest Awards vundet</div>
-                <p><strong>${esc(s.mostWins[0])}</strong> tog ${s.mostWins[1]} ${s.mostWins[1] === 1 ? 'sejr' : 'sejre'} hjem i nat!</p>
+              <div class="podium-grid">
+                ${top3.map((r, i) => `
+                  <div class="podium-card p${i + 1}">
+                    <div class="medal">${medals[i]}</div>
+                    <div class="pname">${esc(r.name)}</div>
+                    <div class="ppts">${r.pts} point${r.wonTiebreak ? ' ⚡' : ''}</div>
+                  </div>
+                `).join('')}
               </div>
-              <div class="rule-box">
-                <div class="num">👀 Hemmelige selv-stemmer</div>
-                <p><strong>${s.selfVotes}</strong> i rummet stemte på sig selv. I ved hvem I er.</p>
+              ${rest.length ? `
+                <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:920px;margin:0 auto 10px;">
+                  ${rest.map((r, i) => `<span class="slide-counter" style="font-size:14px;padding:6px 12px;">${i + 4}. ${esc(r.name)} — ${r.pts} pt</span>`).join('')}
+                </div>
+              ` : ''}
+              ${statsStrip}
+            `;
+            burstConfetti(220);
+            sfxReveal();
+          } else {
+            const tiedNames = leaders.map(l => l.name);
+            stage.innerHTML = `
+              <div class="pill-badge">⚡ FINALE-DRAMA • VI SKAL HAVE ÉN VINDER!</div>
+              <div class="tie-hero">
+                <h2>⚡ UAFGJORT I TOPPEN!</h2>
+                <p><strong>${esc(tiedNames.join(' & '))}</strong> deler 1. pladsen med <strong>${leaders[0].pts} point</strong> hver — men der er kun ÉN gave! 🎁</p>
+                <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+                  <button type="button" class="btn-gold" id="launchTiebreakBtn">⚡ START SUDDEN-DEATH TIEBREAKER</button>
+                  <button type="button" class="btn-ghost" id="finaleEditScoresBtn">🏆 Ret point</button>
+                </div>
               </div>
-            </div>
-            <div class="drink-rule">🥂 Alle fylder glassene op — sidste fælles skål for et vildt 2027!</div>
-          `;
-          burstConfetti(180);
-          sfxReveal();
+              <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:920px;margin:4px auto 10px;">
+                ${ranked.map((r, i) => `<span class="slide-counter" style="font-size:14.5px;padding:6px 12px;">${i + 1}. ${esc(r.name)} — ${r.pts} pt</span>`).join('')}
+              </div>
+              ${statsStrip}
+            `;
+            document.getElementById('launchTiebreakBtn').addEventListener('click', () => openTiebreaker(tiedNames));
+            document.getElementById('finaleEditScoresBtn').addEventListener('click', openScoresModal);
+            sfxAiTrap();
+          }
         }
       }
 
@@ -1490,6 +2195,7 @@
           revealed = true;
           stopTimer();
           renderSlide();
+          if (s.type === 'finale') return; // finale styrer selv sin lyd/konfetti
           if (s.type === 'r1_card' && s.card.isAi) {
             sfxAiTrap();
           } else {
@@ -1547,21 +2253,124 @@
       document.getElementById('chaosCloseBtn').addEventListener('click', () => chaosModal.classList.remove('open'));
       chaosModal.addEventListener('click', (e) => { if (e.target === chaosModal) chaosModal.classList.remove('open'); });
 
+      // Scoreboard modal
+      const scoresModal = document.getElementById('scoresModal');
+      function renderScoresModal() {
+        const ranked = getRanked();
+        const topPts = ranked.length ? ranked[0].pts : 0;
+        const medals = ['🥇', '🥈', '🥉'];
+        const list = document.getElementById('modalStandings');
+        list.innerHTML = ranked.map((r, i) => {
+          const isLead = r.pts === topPts && (topPts > 0 || r.wonTiebreak);
+          const badge = i < 3 && (r.pts > 0 || r.wonTiebreak) ? medals[i] : (i + 1) + '.';
+          return `
+            <div class="standing-row ${isLead ? 'rank-1' : ''}">
+              <span class="standing-rank">${badge}</span>
+              <span>${esc(r.name)}${r.wonTiebreak ? ' ⚡' : ''}</span>
+              <span class="standing-adj">
+                <button type="button" class="adj-btn" data-p="${esc(r.name)}" data-d="-1">−</button>
+                <span class="standing-pts" style="min-width:64px;text-align:center;">${r.pts} pt</span>
+                <button type="button" class="adj-btn" data-p="${esc(r.name)}" data-d="1">+</button>
+              </span>
+            </div>`;
+        }).join('');
+        list.querySelectorAll('.adj-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const p = btn.dataset.p;
+            const d = Number(btn.dataset.d);
+            scoreState.bonus[p] = (Number(scoreState.bonus[p]) || 0) + d;
+            scoreState.tieWinner = null;
+            saveScores();
+            updateScoreBtn();
+            renderScoresModal();
+            const cur = slides[idx];
+            if (cur && (cur.type === 'standings' || (cur.type === 'finale' && revealed) || (revealed && getSlideScoreMeta(cur)))) {
+              renderSlide();
+            }
+          });
+        });
+      }
+
+      function openScoresModal() {
+        renderScoresModal();
+        scoresModal.classList.add('open');
+      }
+      document.getElementById('scoresBtn').addEventListener('click', openScoresModal);
+      document.getElementById('scoresCloseBtn').addEventListener('click', () => scoresModal.classList.remove('open'));
+      scoresModal.addEventListener('click', (e) => { if (e.target === scoresModal) scoresModal.classList.remove('open'); });
+      document.getElementById('resetScoresModalBtn').addEventListener('click', () => {
+        if (!confirm('Nulstil alle point for alle deltagere?')) return;
+        scoreState = emptyScoreState();
+        saveScores();
+        updateScoreBtn();
+        renderScoresModal();
+        renderSlide();
+      });
+
+      // Sudden-Death Tiebreaker modal
+      const tiebreakModal = document.getElementById('tiebreakModal');
+      let currentTieFinalists = [];
+      function renderTiebreakerDuel() {
+        const list = D.tiebreakers || [{ title: '✊✋✌️ STEN-SAKS-PAPIR', body: 'Bedst ud af 3 foran TV’et — vinderen tager gaven!' }];
+        const d = list[tbIdx % list.length];
+        tbIdx++;
+        document.getElementById('tbTitle').textContent = d.title;
+        document.getElementById('tbBody').textContent = d.body;
+        document.getElementById('tbFinalistsLabel').textContent = 'Finalister: ' + currentTieFinalists.join(' vs. ');
+        const randEl = document.getElementById('tbRandResult');
+        randEl.style.display = 'none';
+        const wrap = document.getElementById('tbWinnerBtns');
+        wrap.innerHTML = currentTieFinalists.map(name =>
+          `<button type="button" class="btn-gold" data-win="${esc(name)}">🏆 ${esc(name)} vandt!</button>`
+        ).join('');
+        wrap.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            scoreState.tieWinner = btn.dataset.win;
+            saveScores();
+            updateScoreBtn();
+            tiebreakModal.classList.remove('open');
+            revealed = true;
+            renderSlide();
+          });
+        });
+      }
+
+      function openTiebreaker(finalists) {
+        currentTieFinalists = finalists.slice();
+        renderTiebreakerDuel();
+        tiebreakModal.classList.add('open');
+      }
+      document.getElementById('tbNextDuelBtn').addEventListener('click', renderTiebreakerDuel);
+      document.getElementById('tbRandNumBtn').addEventListener('click', () => {
+        const n = 1 + Math.floor(Math.random() * 100);
+        const el = document.getElementById('tbRandResult');
+        el.textContent = '🎯 Hemmeligt tal: ' + n;
+        el.style.display = 'inline-block';
+        sfxReveal();
+      });
+      document.getElementById('tbCloseBtn').addEventListener('click', () => tiebreakModal.classList.remove('open'));
+      tiebreakModal.addEventListener('click', (e) => { if (e.target === tiebreakModal) tiebreakModal.classList.remove('open'); });
+
       // Tastatur-styring til TV/bærbar
       document.addEventListener('keydown', (e) => {
         if (!document.getElementById('stageWrap').classList.contains('active')) return;
         if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
-        if (e.key === 'Escape' && chaosModal.classList.contains('open')) {
+        const anyModalOpen = chaosModal.classList.contains('open') || scoresModal.classList.contains('open') || tiebreakModal.classList.contains('open');
+        if (e.key === 'Escape' && anyModalOpen) {
           chaosModal.classList.remove('open');
+          scoresModal.classList.remove('open');
+          tiebreakModal.classList.remove('open');
           return;
         }
-        if (chaosModal.classList.contains('open')) return;
+        if (anyModalOpen) return;
         if (e.code === 'Space' || e.key === 'ArrowRight' || e.key === 'Enter') {
           e.preventDefault();
           advance();
         } else if (e.key === 'ArrowLeft') {
           e.preventDefault();
           goBack();
+        } else if (e.key === 's' || e.key === 'S') {
+          openScoresModal();
         } else if (e.key === 'k' || e.key === 'K') {
           showChaos();
         } else if (e.key === 'f' || e.key === 'F') {
